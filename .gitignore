@@ -30,3 +30,8 @@ data/ddp/*.parquet
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Bulk FOIA/OIG archives relocated to ../dhs-archive (see data/*/**.yml)
+data/ice-foia/pdf/
+data/ice-foia/text/
+data/dhs-oig/*.pdf

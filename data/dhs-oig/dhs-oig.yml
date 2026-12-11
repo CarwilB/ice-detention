@@ -1,0 +1,49 @@
+DHS OIG ICE reports archive
+===========================
+
+Bibliographic citation:
+  U.S. Department of Homeland Security, Office of Inspector General.
+  Audits, Inspections, and Evaluations (ICE-filtered listing), 2004–2027.
+  https://www.oig.dhs.gov/reports/audits-inspections-and-evaluations
+
+Data currency:
+  Listing scraped 2026-11-24 (209 reports, FY2004–FY2027).
+  Filter: field_dhs_agency_target_id=3 (ICE), field_fy_value=All, 5 listing pages.
+
+Contents:
+  oig-reports-index.rds/.csv    Scraped listing: report_number, title, pdf_path,
+                                issue_date, fy, pdf_url
+  OIG-*.pdf (209 files)         Archived report PDFs, named by report number.
+                                RELOCATED 2026-12-11 to ../dhs-archive/dhs-oig/
+                                (kept out of git).
+  oig-report-texts.rds          pdftools::pdf_text() extraction per report
+  oig-reports-matched.rds       Index + full-text facility matching results
+  oig-reports-metadata.rds/.csv Final tibble: report metadata + facility matches
+  oig-zotero-keys.rds           Zotero item keys (group 6462728, collection
+                                "DHS OIG reports", key XQRRCUVC,
+                                parent "ICE detention facility references")
+
+Facility matching method:
+  Space-normalized report text matched (case-insensitive, word boundaries)
+  against all canonical facility names plus crosswalk name variants (>=8 chars,
+  facility-type keywords), plus manual aliases (Alligator Alcatraz / Florida
+  Soft-Sided -> 136, Krome -> 76, Adams County Correctional Center -> 3,
+  Nye County Detention Center -> 271, Eloy Federal Contract Facility -> 123,
+  Buffalo Federal Detention Facility -> 38,
+  Port Isabel Service Processing Center -> 313). The generic canonical name
+  "Department Of Corrections" (1212, DEPCOGU Guam) is excluded as a false
+  positive (matched "Arizona Department of Corrections").
+  Titles matched separately to identify the report's primary facility.
+  report_class: single-facility (title), single facility (text only),
+  multi-facility report, no facility named.
+
+Caveats:
+  - Multi-facility reports include large classes: OIG-19-18 (71 canonicals,
+    contractor performance), OIG-24-59 (19, FY20-23 inspection summary),
+    OIG-21-58 (10, COVID-19), OIG-24-10 / OIG-18-37 (7 each), OIG-23-12 (6).
+  - Name-only matching: mentions in footnotes or generic references are not
+    disambiguated; spot-check single-facility (text only) rows before use.
+  - Some unmatched reports are facility-specific under names not in the
+    crosswalk (e.g. OIG-27-01 "El Paso Enhanced Hardened Facility").
+
+Pipeline targets: none (standalone archive; not wired into _targets.R).

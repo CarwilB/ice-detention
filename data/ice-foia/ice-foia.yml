@@ -1,0 +1,87 @@
+ICE FOIA library archive
+========================
+
+Bibliographic citation:
+  U.S. Immigration and Customs Enforcement. FOIA Reading Room — Electronic
+  Reading Room library. https://www.ice.gov/foia/library
+
+Data currency:
+  Library listing scraped 2026-11-24 (4,517 entries, 181 listing pages,
+  25 per page). Categories span ODO compliance inspections, detention facility
+  contracts, policies/manuals, PREA audits, ERO/ABA/UNHCR reviews, IGSA,
+  FOIA logs, and more.
+
+Contents:
+  foia-library-index.rds        Scraped listing: title, href, category,
+                                posted datetime, page, fname (local filename)
+  pdf/ (4,508 files)            Archived documents, named by URL basename
+                                (duplicates suffixed _dupN). ~19 GB. Includes
+                                non-PDF items (XLS, ZIP archives).
+                                RELOCATED 2026-12-11 to
+                                ../dhs-archive/ice-foia/pdf/ (kept out of git).
+  text/ (4,267 files)           pdftools::pdf_text() extraction per document
+                                (txt, same basename). 250 extraction failures
+                                (scanned PDFs, non-PDF files) in
+                                extract-failed.txt. RELOCATED 2026-12-11 to
+                                ../dhs-archive/ice-foia/text/ (kept out of git).
+  facility-matches.rds          doc-level facility matching: n_canonical,
+                                canonical_ids, detlocs (per doc basename)
+  foia-library-metadata.rds/.csv Full metadata: listing fields + facility
+                                matches + report_class
+  zotero-category-keys.rds      Category -> Zotero subcollection key
+  foia-zotero-keys.rds/.csv     fname -> Zotero item key (all 4,517 unique)
+
+Zotero:
+  Group 6462728, parent collection "ICE FOIA library" (key 5JRIJ54K,
+  parent "ICE detention facility references" 8RVFQVPQ), with one subcollection
+  per library category (31). All items itemType = "report", institution
+  "U.S. Immigration and Customs Enforcement", reportType = category, date =
+  listing "posted" date, url = source link. Imported 2026-11-24.
+
+Facility matching method:
+  Same as data/dhs-oig/dhs-oig.yml: space-normalized full text matched
+  (case-insensitive, word boundaries) against all canonical facility names +
+  crosswalk name variants (>=8 chars, facility-type keywords) + manual aliases
+  (Alligator Alcatraz/Florida Soft-Sided -> 136, Krome -> 76, Adams County
+  Correctional Center -> 3, Nye County Detention Center -> 271, Eloy Federal
+  Contract Facility -> 123, Buffalo Federal Detention Facility -> 38, Port
+  Isabel Service Processing Center -> 313). Generic canonical "Department Of
+  Corrections" (1212, DEPCOGU) excluded. Titles matched separately for
+  primary facility (report_class "primary facility in title" — mostly the
+  1,384 ODO compliance inspections).
+
+Facility-folder filing:
+  Items filed into facility subcollections (children of "ICE detention
+  facility references" 8RVFQVPQ) via merge PATCH of each item's `collections`
+  field, in four batches (2026-11-24/25):
+    1. 347 pairs — primary-title matches only.
+    2. 162 pairs — primary-title matches only.
+    3. 530 pairs (529 items) — primary-title matches plus single-facility
+       text-only matches.
+    4. 53 pairs (2026-11-25) — filename parsing for 5 facility folders that
+       the earlier matcher missed: IAH Secure Adult Detention Facility (Polk)
+       26, Webb County Detention Center 21, James A. Musick Facility 3,
+       Arizona Removal Operations Coordination Center 2, Ste. Genevieve
+       County Sheriff/Jail 1. Word-boundary token matching on fname + title
+       (e.g. "webb county detention center", excluding "Laredo Processing
+       Center (Webb County)" rows, which belong to canonical 206).
+  Every PATCH was verified by response status; merge semantics preserve
+  existing memberships. Four facility folders remain legitimately empty:
+  Berlin FCI (23), Cimarron Correctional Facility (76), Miami Federal
+  Detention (233), Dilley Processing Single Adult Female (401) — no
+  facility-specific documents in the FOIA library (confirmed by full-text
+  grep of data/ice-foia/text/).
+
+Caveats:
+  - report_class reflects text mention, not authorship: multi-facility docs
+    include facility lists, contract exhibits, and FOIA logs naming many
+    facilities (largest: 153 canonicals in one doc).
+  - 250 documents yielded no text (scans/locked PDFs); their facility
+    assignments rely on titles only.
+  - 5 index entries are web links, not documents (about-ice/ero,
+    leadership pages, secure-communities, etc.).
+  - Download pacing: parallel fetches initially received "Access Denied"
+    pages; those were deleted and refetched serially with 1.2 s delay.
+    Validate file signatures before use.
+
+Pipeline targets: none (standalone archive; not wired into _targets.R).
