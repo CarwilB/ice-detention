@@ -94,78 +94,78 @@ The city key is state-scoped, so a Texas city on a Tennessee report row never re
 
 Share of each state's arrests (all rows, Oct 2022 – Aug 2026) with an assigned county (`county` non-NA, any state), split into city-layer vs landmark attributions, and the in-frame share (`county_state` = report state). The state fill chain (`apprehension_state_filled_in`, plus AOR/landmark-suffix fills of 2026-11) leaves 25,988 rows (2.9%) with no state; they cannot be mapped — see the note below the table.
 
-| State | Arrests | County | City | Landmark | In-frame |
-|---|---:|---:|---:|---:|---:|
-| TEXAS | 226,307 | 94.2% | 84.9% | 9.3% | 94.2% |
-| FLORIDA |  82,013 | 93.6% | 90.1% | 3.5% | 93.6% |
-| CALIFORNIA |  75,975 | 84.5% | 79.9% | 4.6% | 84.4% |
-| NEW YORK |  36,682 | 85.7% | 83.4% | 2.3% | 85.7% |
-| NEW JERSEY |  33,941 | 82.2% | 75.5% | 6.7% | 82.2% |
-| ARIZONA |  30,002 | 84.8% | 77.8% | 7.0% | 84.8% |
-| GEORGIA |  28,262 | 93.3% | 91.8% | 1.5% | 93.3% |
-| TENNESSEE |  22,304 | 95.8% | 74.0% | 21.8% | 95.4% |
-| VIRGINIA |  20,780 | 77.2% | 75.2% | 2.0% | 77.1% |
-| MASSACHUSETTS |  18,270 | 72.2% | 70.3% | 1.9% | 72.1% |
-| PENNSYLVANIA |  17,865 | 83.4% | 81.5% | 1.8% | 83.4% |
-| ALABAMA |  15,582 | 92.4% | 90.1% | 2.3% | 92.4% |
-| LOUISIANA |  15,520 | 93.2% | 90.6% | 2.6% | 93.1% |
-| COLORADO |  15,354 | 75.0% | 71.1% | 3.9% | 75.0% |
-| NORTH CAROLINA |  14,512 | 96.8% | 93.7% | 3.1% | 96.8% |
-| OKLAHOMA |  14,463 | 94.0% | 90.4% | 3.6% | 94.0% |
-| ILLINOIS |  13,081 | 95.0% | 94.1% | 0.9% | 94.9% |
-| INDIANA |  12,903 | 79.8% | 55.1% | 24.8% | 79.5% |
-| MARYLAND |  12,879 | 94.9% | 92.3% | 2.6% | 94.9% |
-| SOUTH CAROLINA |  11,670 | 97.1% | 89.0% | 8.1% | 97.1% |
-| UTAH |  11,335 | 89.3% | 81.4% | 8.0% | 89.2% |
-| WASHINGTON |  11,143 | 89.3% | 89.2% | 0.1% | 89.3% |
-| OHIO |  10,689 | 91.3% | 91.0% | 0.3% | 91.3% |
-| MINNESOTA |   9,950 | 96.7% | 70.3% | 26.3% | 95.9% |
-| ARKANSAS |   9,303 | 96.9% | 92.6% | 4.3% | 96.9% |
-| MICHIGAN |   8,969 | 93.9% | 92.8% | 1.2% | 93.9% |
-| KENTUCKY |   8,478 | 95.0% | 82.8% | 12.3% | 94.8% |
-| MISSISSIPPI |   8,388 | 97.4% | 95.6% | 1.8% | 97.4% |
-| MISSOURI |   8,027 | 92.0% | 89.3% | 2.7% | 91.9% |
-| NEVADA |   6,940 | 92.6% | 87.3% | 5.3% | 92.6% |
-| NEW MEXICO |   6,931 | 98.5% | 94.0% | 4.5% | 98.3% |
-| KANSAS |   5,387 | 96.2% | 92.5% | 3.7% | 96.2% |
-| WISCONSIN |   5,130 | 98.6% | 98.0% | 0.6% | 98.5% |
-| NEBRASKA |   5,091 | 95.1% | 93.8% | 1.3% | 94.9% |
-| IOWA |   4,362 | 89.7% | 84.3% | 5.4% | 89.2% |
-| IDAHO |   4,292 | 59.4% | 46.9% | 12.5% | 59.4% |
-| WEST VIRGINIA |   3,568 | 93.2% | 91.0% | 2.2% | 93.2% |
-| OREGON |   3,453 | 80.2% | 80.1% | 0.0% | 80.1% |
-| WYOMING |   2,276 | 93.8% | 91.0% | 2.8% | 93.8% |
-| PUERTO RICO |   2,144 | 86.6% | 86.6% | 0.0% | 86.6% |
-| CONNECTICUT |   2,137 | 78.5% | 78.4% | 0.0% | 78.4% |
-| SOUTH DAKOTA |   2,059 | 93.2% | 52.6% | 40.6% | 93.0% |
-| DISTRICT OF COLUMBIA |   2,051 | 0.1% | 0.0% | 0.1% | 0.0% |
-| MAINE |   1,913 | 41.4% | 41.3% | 0.1% | 41.4% |
-| DELAWARE |   1,650 | 96.4% | 96.4% | 0.0% | 96.4% |
-| RHODE ISLAND |   1,629 | 92.3% | 92.3% | 0.0% | 92.3% |
-| NEW HAMPSHIRE |   1,221 | 92.5% | 76.2% | 16.4% | 92.5% |
-| NORTH DAKOTA |     856 | 96.1% | 79.4% | 16.7% | 95.9% |
-| MONTANA |     627 | 87.7% | 67.5% | 20.3% | 87.6% |
-| HAWAII |     589 | 31.9% | 31.9% | 0.0% | 31.9% |
-| VIRGIN ISLANDS |     367 | 0.0% | 0.0% | 0.0% | 0.0% |
-| ALASKA |     283 | 95.4% | 95.1% | 0.4% | 95.1% |
-| VERMONT |     243 | 89.3% | 89.3% | 0.0% | 89.3% |
-| NORTHERN MARIANA ISLANDS |     217 | 0.0% | 0.0% | 0.0% | 0.0% |
-| ARMED FORCES - THE AMERICAS |     168 | 7.7% | 0.0% | 7.7% | 0.0% |
-| GUAM |     135 | 1.5% | 0.0% | 1.5% | 0.0% |
-| FEDERATED STATES OF MICRONESIA |      23 | 13.0% | 0.0% | 13.0% | 0.0% |
-| ARMED SERVICES - PACIFIC |       5 | 0.0% | 0.0% | 0.0% | 0.0% |
-| ARMED FORCES - EUROPE |       4 | 0.0% | 0.0% | 0.0% | 0.0% |
-| OTHER |       3 | 0.0% | 0.0% | 0.0% | 0.0% |
-| CHIAPAS |       2 | 50.0% | 0.0% | 50.0% | 0.0% |
-| MEXICO |       1 | 0.0% | 0.0% | 0.0% | 0.0% |
-| TAMAULIPAS |       1 | 0.0% | 0.0% | 0.0% | 0.0% |
+| State                          | Arrests | County |  City | Landmark | In-frame |
+|--------------------------------|--------:|-------:|------:|---------:|---------:|
+| TEXAS                          | 226,307 |  94.2% | 84.9% |     9.3% |    94.2% |
+| FLORIDA                        |  82,013 |  93.6% | 90.1% |     3.5% |    93.6% |
+| CALIFORNIA                     |  75,975 |  84.5% | 79.9% |     4.6% |    84.4% |
+| NEW YORK                       |  36,682 |  85.7% | 83.4% |     2.3% |    85.7% |
+| NEW JERSEY                     |  33,941 |  82.2% | 75.5% |     6.7% |    82.2% |
+| ARIZONA                        |  30,002 |  84.8% | 77.8% |     7.0% |    84.8% |
+| GEORGIA                        |  28,262 |  93.3% | 91.8% |     1.5% |    93.3% |
+| TENNESSEE                      |  22,304 |  95.8% | 74.0% |    21.8% |    95.4% |
+| VIRGINIA                       |  20,780 |  77.2% | 75.2% |     2.0% |    77.1% |
+| MASSACHUSETTS                  |  18,270 |  72.2% | 70.3% |     1.9% |    72.1% |
+| PENNSYLVANIA                   |  17,865 |  83.4% | 81.5% |     1.8% |    83.4% |
+| ALABAMA                        |  15,582 |  92.4% | 90.1% |     2.3% |    92.4% |
+| LOUISIANA                      |  15,520 |  93.2% | 90.6% |     2.6% |    93.1% |
+| COLORADO                       |  15,354 |  75.0% | 71.1% |     3.9% |    75.0% |
+| NORTH CAROLINA                 |  14,512 |  96.8% | 93.7% |     3.1% |    96.8% |
+| OKLAHOMA                       |  14,463 |  94.0% | 90.4% |     3.6% |    94.0% |
+| ILLINOIS                       |  13,081 |  95.0% | 94.1% |     0.9% |    94.9% |
+| INDIANA                        |  12,903 |  79.8% | 55.1% |    24.8% |    79.5% |
+| MARYLAND                       |  12,879 |  94.9% | 92.3% |     2.6% |    94.9% |
+| SOUTH CAROLINA                 |  11,670 |  97.1% | 89.0% |     8.1% |    97.1% |
+| UTAH                           |  11,335 |  89.3% | 81.4% |     8.0% |    89.2% |
+| WASHINGTON                     |  11,143 |  89.3% | 89.2% |     0.1% |    89.3% |
+| OHIO                           |  10,689 |  91.3% | 91.0% |     0.3% |    91.3% |
+| MINNESOTA                      |   9,950 |  96.7% | 70.3% |    26.3% |    95.9% |
+| ARKANSAS                       |   9,303 |  96.9% | 92.6% |     4.3% |    96.9% |
+| MICHIGAN                       |   8,969 |  93.9% | 92.8% |     1.2% |    93.9% |
+| KENTUCKY                       |   8,478 |  95.0% | 82.8% |    12.3% |    94.8% |
+| MISSISSIPPI                    |   8,388 |  97.4% | 95.6% |     1.8% |    97.4% |
+| MISSOURI                       |   8,027 |  92.0% | 89.3% |     2.7% |    91.9% |
+| NEVADA                         |   6,940 |  92.6% | 87.3% |     5.3% |    92.6% |
+| NEW MEXICO                     |   6,931 |  98.5% | 94.0% |     4.5% |    98.3% |
+| KANSAS                         |   5,387 |  96.2% | 92.5% |     3.7% |    96.2% |
+| WISCONSIN                      |   5,130 |  98.6% | 98.0% |     0.6% |    98.5% |
+| NEBRASKA                       |   5,091 |  95.1% | 93.8% |     1.3% |    94.9% |
+| IOWA                           |   4,362 |  89.7% | 84.3% |     5.4% |    89.2% |
+| IDAHO                          |   4,292 |  59.4% | 46.9% |    12.5% |    59.4% |
+| WEST VIRGINIA                  |   3,568 |  93.2% | 91.0% |     2.2% |    93.2% |
+| OREGON                         |   3,453 |  80.2% | 80.1% |     0.0% |    80.1% |
+| WYOMING                        |   2,276 |  93.8% | 91.0% |     2.8% |    93.8% |
+| PUERTO RICO                    |   2,144 |  86.6% | 86.6% |     0.0% |    86.6% |
+| CONNECTICUT                    |   2,137 |  78.5% | 78.4% |     0.0% |    78.4% |
+| SOUTH DAKOTA                   |   2,059 |  93.2% | 52.6% |    40.6% |    93.0% |
+| DISTRICT OF COLUMBIA           |   2,051 |   0.1% |  0.0% |     0.1% |     0.0% |
+| MAINE                          |   1,913 |  41.4% | 41.3% |     0.1% |    41.4% |
+| DELAWARE                       |   1,650 |  96.4% | 96.4% |     0.0% |    96.4% |
+| RHODE ISLAND                   |   1,629 |  92.3% | 92.3% |     0.0% |    92.3% |
+| NEW HAMPSHIRE                  |   1,221 |  92.5% | 76.2% |    16.4% |    92.5% |
+| NORTH DAKOTA                   |     856 |  96.1% | 79.4% |    16.7% |    95.9% |
+| MONTANA                        |     627 |  87.7% | 67.5% |    20.3% |    87.6% |
+| HAWAII                         |     589 |  31.9% | 31.9% |     0.0% |    31.9% |
+| VIRGIN ISLANDS                 |     367 |   0.0% |  0.0% |     0.0% |     0.0% |
+| ALASKA                         |     283 |  95.4% | 95.1% |     0.4% |    95.1% |
+| VERMONT                        |     243 |  89.3% | 89.3% |     0.0% |    89.3% |
+| NORTHERN MARIANA ISLANDS       |     217 |   0.0% |  0.0% |     0.0% |     0.0% |
+| ARMED FORCES - THE AMERICAS    |     168 |   7.7% |  0.0% |     7.7% |     0.0% |
+| GUAM                           |     135 |   1.5% |  0.0% |     1.5% |     0.0% |
+| FEDERATED STATES OF MICRONESIA |      23 |  13.0% |  0.0% |    13.0% |     0.0% |
+| ARMED SERVICES - PACIFIC       |       5 |   0.0% |  0.0% |     0.0% |     0.0% |
+| ARMED FORCES - EUROPE          |       4 |   0.0% |  0.0% |     0.0% |     0.0% |
+| OTHER                          |       3 |   0.0% |  0.0% |     0.0% |     0.0% |
+| CHIAPAS                        |       2 |  50.0% |  0.0% |    50.0% |     0.0% |
+| MEXICO                         |       1 |   0.0% |  0.0% |     0.0% |     0.0% |
+| TAMAULIPAS                     |       1 |   0.0% |  0.0% |     0.0% |     0.0% |
 
 NATIONWIDE: **89.7% of state-tagged arrests have a county** (781,130 of 870,405), 99.9% of them in-frame; the out-of-frame remainder plots in its true state on the nationwide map.
 
 Unassigned reasons (89,275 rows with a state, after the Census county-list switch):
 
 | Reason | Rows | Share | Fix path |
-|---|---:|---:|---|
+|----|---:|---:|----|
 | City not found in state | 37,283 | 41.8% | per-state city typo review → `.city_fixes()` / `.city_aliases()` (largest: NY 4,697 · NJ 4,524 · CA 3,723 · MA 3,608 · VA 3,566 · TX 2,156) |
 | Field office area, non-specific | 18,225 | 20.4% | general-area office-code tables (per-state entries; the short-circuit bug is fixed) |
 | Other / unresolved | 14,497 | 16.2% | landmark audits (OTHER exact matches, pattern tables) |
@@ -183,21 +183,21 @@ The no-state block thins sharply over time and has almost no city data (0.6% fil
 Each fix was confirmed by direct `.parse_landmark_county_state()` tests before and after implementation. **Note the shrinkage from the first estimates: the nationwide city layer (all 50 states + DC + PR since 2026-11-07) already resolves most rows these fixes target, so the residual counts are the true upside.**
 
 | Fix | Example landmark | Root cause | Resolution |
-|---|---|---|---|
-| 1. `{NAME} COUNTY GENERAL AREA` — **FIXED** | `DALLAS COUNTY GENERAL AREA` (4,432 TX); `LOS ANGELES COUNTY GENERAL AREA, NON-SPECIFIC` (3,045 CA); 29 more variants, 7,580 rows | `.county_text_extraction()` extracts the county name fine ("Dallas", and "Ada" validates in ID), but the `case_when`'s `GENERAL AREA` branch (`~ ga_county`, NA for states without tables) fired **before** the validated generic-parse branch and zeroed it | The GENERAL AREA branch now fires only when the state's ga table matched (`!is.na(ga_county)`); validated `{name} COUNTY` results fall through. **~6,700 rows recovered; residual is ~70 rows in non-report-state frames** |
-| 2. Abbreviated county names — **FIXED for DAL** | `DAL COUNTY JAIL` (1,610 rows; 1,067 TX unmapped) | Extraction yields "Dal"; `.validate_county()` correctly rejected non-county strings | `.county_abbrevs` map (`DAL`→Dallas, `YRK`→York) expanded inside `.validate_county()`. All 1,067 unmapped TX rows now attribute **Dallas** (county_source = Landmark; verified). The fuller enumeration confirmed the category is small: most `X COUNTY` failures are no-state rows or cross-state same-name cases (CLARK→Clarke GA spelling; WAKE on MA/AZ; PAGE on AZ) |
-| 3. Louisiana parishes — **FIXED** | `JEFFERSON PARISH, LA`; `ORLEANS PARISH, LA`; `ST. CHARLES PARISH, LA` | The generic parse matched only `X COUNTY` | `.county_text_extraction()` accepts `X PARISH`; validated against the Census parish names. 4,610 LA parish rows resolved; LA coverage 90.8% → **93.2%**. (PR `X MUNICIPIO` remains open but tiny) |
-| 4. `X CO` endings — **FIXED** | `TEXAS DEPT OF CRIMINAL JUSTICE, WALKER CO` (1,618 TX); `W DIST OK OKLAHOMA CITY DIV BECKHAM CO NON CRIM` (210 OK); 2,102 rows total | The trailing `CO` is a county abbreviation misread as a **Colorado state marker** by the bare-trailing-`XX` rule (`WALKER CO`, `MINNEHAHA CO`…). Enumeration: **2,065 of 2,102 (98%) match a county of the report state** (Walker TX 1,619; Minnehaha SD 126; Brazoria TX 77; Lubbock TX 34…) | `.co_county_token()` resolves a word-boundary `X CO` (two-word candidates first, typos/abbrevs expanded) against the report state, then an explicit comma-suffix state; when it hits, the bare trailing-CO marker is suppressed in both the engine and `.landmark_suffix_state()`. `, CO` and `CO STATE`/`CO DOC` forms are never swallowed. **Residual after fix: 34 rows (28 no-state, cross-state names, typos SIMTH/RANDELL)** |
-| 5. `.state_county_names()` source — **FIXED** | All city matches in CT/HI/AK/PR; VA independent cities | `maps::county.fips` lacks AK/HI/PR, lists CT's pre-2022 counties, and omits VA independent cities | `.state_county_names()` now reads the Census county shapefile (`census_county_file`), cached per state; spellings are Census style, so polygon joins normalize both sides. Nationwide coverage 88.5% → **89.7%**; CT 0.1% → 78.5%, PR 0% → 86.6%, AK 0.4% → 95.4%, HI 0% → 31.9%, VA 62.9% → 77.2% |
+|----|----|----|----|
+| 1\. `{NAME} COUNTY GENERAL AREA` — **FIXED** | `DALLAS COUNTY GENERAL AREA` (4,432 TX); `LOS ANGELES COUNTY GENERAL AREA, NON-SPECIFIC` (3,045 CA); 29 more variants, 7,580 rows | `.county_text_extraction()` extracts the county name fine ("Dallas", and "Ada" validates in ID), but the `case_when`'s `GENERAL AREA` branch (`~ ga_county`, NA for states without tables) fired **before** the validated generic-parse branch and zeroed it | The GENERAL AREA branch now fires only when the state's ga table matched (`!is.na(ga_county)`); validated `{name} COUNTY` results fall through. **\~6,700 rows recovered; residual is \~70 rows in non-report-state frames** |
+| 2\. Abbreviated county names — **FIXED for DAL** | `DAL COUNTY JAIL` (1,610 rows; 1,067 TX unmapped) | Extraction yields "Dal"; `.validate_county()` correctly rejected non-county strings | `.county_abbrevs` map (`DAL`→Dallas, `YRK`→York) expanded inside `.validate_county()`. All 1,067 unmapped TX rows now attribute **Dallas** (county_source = Landmark; verified). The fuller enumeration confirmed the category is small: most `X COUNTY` failures are no-state rows or cross-state same-name cases (CLARK→Clarke GA spelling; WAKE on MA/AZ; PAGE on AZ) |
+| 3\. Louisiana parishes — **FIXED** | `JEFFERSON PARISH, LA`; `ORLEANS PARISH, LA`; `ST. CHARLES PARISH, LA` | The generic parse matched only `X COUNTY` | `.county_text_extraction()` accepts `X PARISH`; validated against the Census parish names. 4,610 LA parish rows resolved; LA coverage 90.8% → **93.2%**. (PR `X MUNICIPIO` remains open but tiny) |
+| 4\. `X CO` endings — **FIXED** | `TEXAS DEPT OF CRIMINAL JUSTICE, WALKER CO` (1,618 TX); `W DIST OK OKLAHOMA CITY DIV BECKHAM CO NON CRIM` (210 OK); 2,102 rows total | The trailing `CO` is a county abbreviation misread as a **Colorado state marker** by the bare-trailing-`XX` rule (`WALKER CO`, `MINNEHAHA CO`…). Enumeration: **2,065 of 2,102 (98%) match a county of the report state** (Walker TX 1,619; Minnehaha SD 126; Brazoria TX 77; Lubbock TX 34…) | `.co_county_token()` resolves a word-boundary `X CO` (two-word candidates first, typos/abbrevs expanded) against the report state, then an explicit comma-suffix state; when it hits, the bare trailing-CO marker is suppressed in both the engine and `.landmark_suffix_state()`. `, CO` and `CO STATE`/`CO DOC` forms are never swallowed. **Residual after fix: 34 rows (28 no-state, cross-state names, typos SIMTH/RANDELL)** |
+| 5\. `.state_county_names()` source — **FIXED** | All city matches in CT/HI/AK/PR; VA independent cities | `maps::county.fips` lacks AK/HI/PR, lists CT's pre-2022 counties, and omits VA independent cities | `.state_county_names()` now reads the Census county shapefile (`census_county_file`), cached per state; spellings are Census style, so polygon joins normalize both sides. Nationwide coverage 88.5% → **89.7%**; CT 0.1% → 78.5%, PR 0% → 86.6%, AK 0.4% → 95.4%, HI 0% → 31.9%, VA 62.9% → 77.2% |
 
 ### HAR GENERAL AREA — national check (2026-11-18)
 
 `HAR` is **not one facility**; a national mapping to Hartford, CT would be wrong. By report state (730 rows total):
 
 | Report state | Rows | City-field evidence | Reading |
-|---|---:|---|---|
+|----|---:|----|----|
 | CONNECTICUT | 554 | Hartford 230, Danbury 30, Bridgeport 28, Waterbury 28, Stamford 22, New Haven 16 — all CT | **Hartford office** — supported |
-| NEW YORK | 143 | Jamaica 124 + typos, Queens 9 — ~95% Jamaica, Queens | **Not Hartford** — an office in Jamaica, Queens (identity needs research) |
+| NEW YORK | 143 | Jamaica 124 + typos, Queens 9 — \~95% Jamaica, Queens | **Not Hartford** — an office in Jamaica, Queens (identity needs research) |
 | MASSACHUSETTS | 19 | East Boston 7, Boston 3, Springfield 2, Milford 2 — spread | Ambiguous — needs research |
 | TEXAS | 11 | Harlingen 7, Brownsville 2, Olmito, Mercedez | **Harlingen office** (Rio Grande Valley) |
 | FL / NJ / VA | 3 | scattered | incidental |
@@ -226,7 +226,7 @@ Add an entry to `.landmark_county_overrides()` — a manual audit table checked 
 
 Research assistants record verified landmark matches in `data/state-arrests/landmark-audit.csv`; **no R code changes are needed**. The `landmark_audit_file`/`landmark_audit` targets track the file by content hash, and `assign_arrest_location()` merges verified entries into the engine at build time — editing the CSV and re-running `tar_make()` is the whole workflow. The CSV is seeded with the 128 Phase-2 proposals from the [rollout-plan comment](https://github.com/CarwilB/ice-detention/issues/16#issuecomment-6983591229) plus the HAR and CAP-YRK ga_code proposals from the national check below (133 rows), each with `status = "proposed"`; the pipeline ignores every row until an RA flips it to `verified`.
 
-Columns: `state` (report state, uppercase full name), `landmark` (full landmark string exactly as in the data for `exact`; the office code alone, e.g. `MTG`, for `ga_code`; ignored for `pattern`), `record_type` (`exact` = case-insensitive full-string match via the override path, checked before the engine; `ga_code` = appended to the state's general-area code table; `pattern` = regex in the `pattern` column, appended after hand-maintained patterns), `county`, `pattern`, `attributed_state` (2-letter abbr; blank = report state — use this for documented out-of-state offices), `status` (`proposed` | `verified` | `rejected`), `verified_by`, `verified_date`, `notes` (verification evidence, decisions, research questions).
+Columns: `state` (report state, uppercase full name), `landmark` (full landmark string exactly as in the data for `exact`; the office code alone, e.g. `MTG`, for `ga_code`; ignored for `pattern`), `record_type` (`exact` = case-insensitive full-string match via the override path, checked before the engine; `ga_code` = appended to the state's general-area code table; `pattern` = regex in the `pattern` column, appended after hand-maintained patterns), `county`, `pattern`, `attributed_state` (2-letter abbr; blank = report state — use this for documented out-of-state offices), `status` (`proposed` \| `verified` \| `rejected`), `verified_by`, `verified_date`, `notes` (verification evidence, decisions, research questions).
 
 Rules for `status`:
 
