@@ -1,0 +1,168 @@
+---
+title: "Zotero Document Library: Source Inventory"
+subtitle: "Group library 6462728 — ICE detention facility references"
+date: 2026-11-25
+format:
+  html:
+    toc: true
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+---
+
+## Overview
+
+The project's shared Zotero group library
+([6462728](https://www.zotero.org/groups/6462728/ice_detention/library))
+indexes documents from three harvesting campaigns, all filed under the
+parent collection **"ICE detention facility references"** (key `8RVFQVPQ`).
+As of 2026-11-25 the group library holds **7,512 items**, nearly all of them
+filed in project collections.
+
+```{r}
+#| label: load
+suppressMessages({
+  library(dplyr); library(stringr); library(jsonlite)
+})
+```
+
+| Source | Harvested | Items | Zotero location | Local archive |
+|---|---|---|---|---|
+| Wikipedia article reference harvest | 2026-11-06 | 2,651 | 108 facility subcollections | `data/cache/wiki-refs/` |
+| DHS OIG audit/inspection reports | 2026-11-24 | 209 | "DHS OIG reports" (`XQRRCUVC`) | `data/dhs-oig/` (608 MB) |
+| ICE FOIA Reading Room library | 2026-11-24 | 4,517 | "ICE FOIA library" (`5JRIJ54K`) + 31 category subcollections | `data/ice-foia/` (26 GB) |
+| Pre-existing library items | — | 96 | — | — |
+
+```{r}
+#| label: wiki-totals
+wiki_log <- read.csv("data/cache/wiki-refs/import-log.csv")
+wiki_stats <- c(articles = nrow(wiki_log), refs = sum(wiki_log$n_refs),
+                new = sum(wiki_log$n_new), attached_existing = sum(wiki_log$n_existing))
+wiki_stats
+```
+
+## Wikipedia reference harvest
+
+**Source:** the reference lists (`{{cite}}` templates) of 108 Wikipedia
+articles on individual ICE detention facilities, matched to our canonical
+facility roster via `canonical_wiki_match()`.
+
+- One subcollection per facility under the parent collection; 2,651
+  references extracted and deduplicated, of which `r wiki_stats["new"]`
+  were imported as new items and `r wiki_stats["attached_existing"]`
+  duplicates were attached to library items that already existed
+  (cross-article duplicate references).
+- Four articles contain no `{{cite}}` references at all (Bergen County Jail,
+  Broward Transitional Center, Children's Village, Jefferson County Jail);
+  their subcollections exist but are empty.
+- Items were posted through a custom raw-API batch poster (50 per batch,
+  every response verified) after c2z's `ZoteroPost()` was found to silently
+  drop collection assignments and swallow failed batches.
+- Incremental: the whole harvest is cached under `data/cache/wiki-refs/`
+  (wikitexts, per-article refs, import log) and can be re-run without
+  re-creating matched items. Driver: `zotero-harvest-workflow.R`; functions
+  in `R/wiki-refs-to-zotero.R` and `R/zotero-harvest.R`. Deliberately **not**
+  a pipeline target (Wikipedia rate limits).
+
+## DHS OIG reports
+
+**Source:** the DHS Office of Inspector General listing
+[Audits, Inspections, and Evaluations](https://www.oig.dhs.gov/reports/audits-inspections-and-evaluations),
+filtered to ICE (`field_dhs_agency_target_id=3`), all fiscal years —
+209 reports, FY2004–FY2027, scraped 2026-11-24.
+
+- Full-text extracted for all 209 PDFs (`data/dhs-oig/oig-report-texts.rds`).
+- Facility attribution: report text matched against all canonical facility
+  names and crosswalk name variants; titles matched separately to identify
+  the report's primary facility.
+
+```{r}
+#| label: oig-classes
+oig <- readRDS("data/dhs-oig/oig-reports-metadata.rds")
+knitr::kable(table(oig$report_class), col.names = c("report_class", "reports"))
+```
+
+- Large multi-facility reports (mentions, not single-site inspections):
+  OIG-19-18 (71 canonical facilities), OIG-24-59 (19),
+  OIG-21-58 (10), OIG-24-10 and OIG-18-37 (7 each), OIG-23-12 (6).
+- Items are `reportType = "report"` items in **"DHS OIG reports"**
+  (`XQRRCUVC`); 14 reports additionally filed in facility-specific folders.
+- Provenance: `data/dhs-oig/dhs-oig.yml`. Not wired into `_targets.R`.
+
+## ICE FOIA library
+
+**Source:** the ICE FOIA Reading Room library
+(https://www.ice.gov/foia/library), scraped 2026-11-24 — 4,517 entries
+across 181 listing pages and 31 categories.
+
+```{r}
+#| label: foia-categories
+foia <- readRDS("data/ice-foia/foia-library-metadata.rds")
+foia |> count(category, name = "documents") |>
+  arrange(desc(documents)) |>
+  knitr::kable()
+```
+
+- 4,508 documents archived (~26 GB, including XLS and ZIP releases);
+  4,267 yielded extractable text (250 failures: scanned or locked PDFs).
+- Facility attribution uses the same matcher as the OIG catalog. Classes:
+
+```{r}
+#| label: foia-classes
+knitr::kable(table(foia$report_class), col.names = c("report_class", "documents"))
+```
+
+- The 1,629 documents with a primary facility in the title are dominated by
+  the ODO compliance inspections — one facility per report.
+- Items are `reportType = category` items (reportType carries the library
+  category), one subcollection per category under **"ICE FOIA library"**
+  (`5JRIJ54K`). 336 documents were additionally filed into
+  facility-specific folders.
+- Download pacing matters: ICE's server returns "Access Denied" HTML to
+  parallel fetches; re-downloads must run serially with ~1.2 s delay.
+- Provenance: `data/ice-foia/ice-foia.yml`. Not wired into `_targets.R`.
+
+## Facility-specific folders
+
+Under the parent collection there are **108 subcollections named for
+individual facilities** (created during the Wikipedia reference harvest;
+names are Wikipedia article titles). These now mix three kinds of content:
+
+```{r}
+#| label: facility-folders
+snap <- readRDS("data/zotero-snapshot.rds")
+fac_counts <- snap$fac_counts
+knitr::kable(data.frame(
+  folders = length(fac_counts),
+  items_total = sum(fac_counts),
+  largest = names(sort(fac_counts, decreasing = TRUE))[1],
+  largest_items = max(fac_counts)
+))
+```
+
+Membership comes from three passes: Wikipedia references (per-article),
+plus OIG and FOIA reports whose title names the facility (mapped through
+`data/canonical-zotero-folder-map.rds`, which ties canonical IDs to the
+48 folders whose names match a canonical name or wiki name).
+
+## Provenance files
+
+| File | Contents |
+|---|---|
+| `data/ice-foia/ice-foia.yml` | FOIA library: citation, scrape date, contents, matching method, caveats |
+| `data/dhs-oig/dhs-oig.yml` | OIG archive: citation, contents, matching method, caveats |
+| `data/cache/wiki-refs/import-log.csv` | Wikipedia harvest log: article, collection, refs, new/existing, status |
+| `data/foia-zotero-keys.rds` / `data/dhs-oig/oig-zotero-keys.rds` | Document → Zotero item key mappings |
+| `data/canonical-zotero-folder-map.rds` | Canonical facility ID → facility subcollection key |
+
+## Caveats
+
+- Facility attribution in the OIG and FOIA catalogs is name-variant matching
+  against full text: mentions in facility lists, contract exhibits, or FOIA
+  logs are counted as "multi-facility" documents, not site-specific ones.
+  Spot-check before analytical use.
+- The Zotero `date` field for FOIA items is the listing's "posted" date, not
+  the document's own publication date.
+- The pre-existing 96 library items predate the harvest and are not managed
+  by any of the three campaigns.
