@@ -30,8 +30,8 @@ suppressMessages({
 | Source | Harvested | Items | Zotero location | Local archive |
 |---|---|---|---|---|
 | Wikipedia article reference harvest | 2026-11-06 | 2,651 | 108 facility subcollections | `data/cache/wiki-refs/` |
-| DHS OIG audit/inspection reports | 2026-11-24 | 209 | "DHS OIG reports" (`XQRRCUVC`) | `data/dhs-oig/` (608 MB) |
-| ICE FOIA Reading Room library | 2026-11-24 | 4,517 | "ICE FOIA library" (`5JRIJ54K`) + 31 category subcollections | `data/ice-foia/` (26 GB) |
+| DHS OIG audit/inspection reports | 2026-11-24 | 209 | "DHS OIG reports" (`XQRRCUVC`) | `../dhs-archive/dhs-oig/` (608 MB); metadata in `data/dhs-oig/` |
+| ICE FOIA Reading Room library | 2026-11-24 | 4,517 | "ICE FOIA library" (`5JRIJ54K`) + 31 category subcollections | `../dhs-archive/ice-foia/` (26 GB); metadata in `data/ice-foia/` |
 | Pre-existing library items | — | 96 | — | — |
 
 ```{r}
