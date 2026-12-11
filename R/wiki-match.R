@@ -103,7 +103,8 @@ canonical_wiki_external_matches <- function() {
     "Delaney Hall Detention Facility",               "Delaney Hall",
     "Camp East Montana",                             "Camp East Montana",
     "Jefferson County Jail",                         "Jefferson County Jail",
-    "Miami Correctional Center",                     "Miami Correctional Facility"
+    "Miami Correctional Center",                     "Miami Correctional Facility",
+    "Prairieland Detention Center",                  "Prairieland Detention Center"
   )
 }
 
@@ -193,6 +194,10 @@ wiki_editor_cell_overrides <- function() {
     # Editor label decapitalization in the displayed link text
     "Adelanto ICE Processing Center",                 "facility_name_wiki",
     "[[Adelanto Detention Center|Adelanto ICE processing center]]",
+    # Prairieland: editor added a wikilink (rev 1387843518, 2026-11-25); the
+    # article exists but our FY25-26 search chain never linked it
+    "Prairieland Detention Center",                   "facility_name_wiki",
+    "[[Prairieland Detention Center]]",
     # Editor-added HTML anchor on the Krome row
     "Krome North Service Processing Center",          ".row_id",
     "krome_north_service_processing_center"

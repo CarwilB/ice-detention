@@ -1,0 +1,49 @@
+{{Short description|Immigration detention facility in Texas, United States}}
+{{Use mdy dates|date=June 2026}}
+{{Infobox prison
+| name            = Prairieland Detention Center
+| location        = [[Alvarado, Texas]]
+| coordinates     = {{coord|32.42277|-97.19587|type:landmark|display=inline,title}}
+| pushpin_map     = USA Texas
+| pushpin_caption = Location in Texas
+| status          = Operational
+| classification  = Jail
+| capacity        = 525
+| population      = 960
+| population_date = FY 2026 (YTD)
+| opened          = FY 2017
+| former_name     = Prairieland Detention Facility
+| managed_by      = [[LaSalle Corrections]]
+}}
+The '''Prairieland Detention Center''' is a detention facility for immigrants owned by the [[US Immigration and Customs Enforcement]] in Alvarado, Texas. Since opening in January 2017, the facility has held hundreds of detainees, with annual averages ranging from 245 to 960, the fiscal year 2026 figure. A planned unit for transgender detainees was never opened at Prairieland.<ref>{{Cite web |last=Owen |first=Tess |date=2018-02-01 |title=That ICE prison for transgender immigrants? It never opened. |url=https://www.vice.com/en/article/that-ice-prison-for-transgender-immigrants-it-never-opened/ |access-date=2026-05-18 |website=VICE |language=en-US}}</ref>
+
+Prairieland was one of eight ICE detention facilities operating at more than a hundred inmates over its designed capacity in mid-2025.<ref>{{Cite web| title = Detention facilities operating over-capacity, new data shows| work = BorderReport| access-date = 2026-05-18| date = 2025-07-09| url = https://www.borderreport.com/border-report-tour/migrant-centers/detention-facilities-operating-over-capacity-new-data-shows/}}</ref> According to its builders, the facility was designed for around 500 inmates, with 70,440 square feet of housing for detainees.<ref>https://www.sedalco.com/projects/prairieland-detention-center-2-2/</ref>
+
+At its 2017 opening, Prairieland Detention Center was operated by the [[private prison]] company Emerald Correctional Management LLC.<ref>{{Cite web |last=Jr |first=By Reynaldo Leanos |date=2017-01-12 |title=In a small Texas town, a new private detention center for transgender migrants brings jobs — and concerns |url=https://theworld.org/stories/2017/01/11/after-one-detention-facility-transgender-migrants-closes-california-immigration |access-date=2026-05-18 |website=The World from PRX |language=en}}</ref> Emerald went out of business and [[LaSalle Corrections]] took over Prairieland by 2018.<ref>{{Cite web |title=Private Prison Operator Emerald Corrections Out of Business {{!}} Prison Legal News |url=https://www.prisonlegalnews.org/news/2018/sep/3/private-prison-operator-emerald-corrections-out-business/ |access-date=2026-05-18 |website=www.prisonlegalnews.org}}</ref>
+
+On the evening of July 4, 2025, eleven individuals [[2025 Prairieland ICE detention center incident|set off fireworks, and vandalized parked vehicles and a guard structure]] in [[Protests against mass deportation during the second Trump administration|protest against]] the campaign of [[Deportation in the second Trump administration|mass deportation]] carried out during the [[Second presidency of Donald Trump|second presidency]] of [[Donald Trump]].<ref>{{cite news |url=https://www.cbsnews.com/texas/news/verdict-prairieland-alvarado-ice-facility-federal-trial/ |title=Jury finds defendants guilty of terrorism-related charges in attack on Prairieland ICE detention center |last1=Mittauer |first1=Kelsy |last2=Myers |first2=Doug |last3=Rosenbaum |first3=Steven |last4=Jenkins |first4=S.E. |work=[[CBS News]] |date=March 13, 2026 }}</ref>
+
+== Detained population ==
+{{Bar chart
+| title      = Average daily population at Prairieland Detention Center<ref name="ice-detention-fy19-fy26">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE Detention Statistics FY 2019 | date = 2019-09-30 | url = https://www.ice.gov/doclib/detention/FY19-detentionstats.xlsx }} Additional fiscal year data: [https://www.ice.gov/doclib/detention/FY20-detentionstats.xlsx FY20], [https://www.ice.gov/doclib/detention/FY21-detentionstats.xlsx FY21], [https://www.ice.gov/doclib/detention/FY22-detentionStats.xlsx FY22], [https://www.ice.gov/doclib/detention/FY23_detentionStats.xlsx FY23], [https://www.ice.gov/doclib/detention/FY24_detentionStats.xlsx FY24], [https://www.ice.gov/doclib/detention/FY25_detentionStats09242025.xlsx FY25], [https://www.ice.gov/doclib/detention/FY26_detentionStats02022026.xlsx FY26].</ref><ref name="ice-dmcp-faclist17">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE DMCP Facility List — ERO Custody Management Division, FY2017 | date = 2017-07-10 | url = https://www.prisonlegalnews.org/media/publications/ICE_DMCP_Facility_List_ERO_Custody_Management_Division_2017.pdf}}</ref>
+| bar_width  = 35
+| data_max   = 1,009
+| label_type = Fiscal year
+| data_type  = ADP
+| label1     = FY 2017 | data1 = 245
+| label2     = FY 2019 | data2 = 687
+| label3     = FY 2020 | data3 = 486
+| label4     = FY 2021 | data4 = 357
+| label5     = FY 2022 | data5 = 344
+| label6     = FY 2023 | data6 = 542
+| label7     = FY 2024 | data7 = 588
+| label8     = FY 2025 | data8 = 829
+| label9     = FY 2026 | data9 = 960
+}}
+
+== References ==
+{{Reflist}}
+
+[[Category:Immigration detention centers and prisons in the United States]]
+[[Category:Private prisons in the United States]]
+[[Category:2017 establishments in Texas]]
