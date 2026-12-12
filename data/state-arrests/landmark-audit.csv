@@ -69,19 +69,19 @@ LOUISIANA,"BTN GENERAL AREA, NON-SPECIFIC",ga_code,East Baton Rouge,NA,NA,"BTN =
 LOUISIANA,"KENNER, LA",exact,Jefferson,NA,NA,"City-name landmark. Engine reads LA suffix but assigns no parish (tested 2026-11-29), so row needed. City of Kenner = Jefferson Parish, LA (FIPS 22051, simplemaplab). City evidence (614 LA rows): Kenner 97.2%, Metairie 0.7%, Saint Rose 0.7%; Jefferson Parish 98.8% of city-matched rows.",verified,Pippi Hao,2026-11-29
 LOUISIANA,"LAF GENERAL AREA, NON-SPECIFIC",ga_code,Lafayette,NA,NA,"LAF = Lafayette general area. No standalone ICE office in Lafayette (covered by New Orleans Field Office, St. Rose - not the arrest area; web search). City of Lafayette = Lafayette Parish, LA (FIPS 22055, simplemaplab). City evidence (676 LA rows): Lafayette 53.6%, Lake Charles 8%, Morgan City 5%; by parish Lafayette 56.4%, St. Mary 11.9%, Calcasieu 9.4%.",verified,Pippi Hao,2026-11-29
 LOUISIANA,FCI Pollock,exact,Grant,NA,NA,Pollock 94%,proposed,NA,NA
-LOUISIANA,"ST. CHARLES PARISH, LA",exact,St. Charles,NA,NA,stopgap exact row; prefer engine fix #3; Saint Rose 56%,proposed,NA,NA
-LOUISIANA,"VVS GENERAL AREA, NON-SPECIFIC",ga_code,Bossier,NA,NA,Bossier City 50%,proposed,NA,NA
-LOUISIANA,"JNA GENERAL AREA, NON-SPECIFIC",ga_code,LaSalle,NA,NA,Jena sub-office; Jena 24%,proposed,NA,NA
-LOUISIANA,"ORLEANS PARISH, LA",exact,Orleans,NA,NA,stopgap exact row; prefer engine fix #3; New Orleans 92%,proposed,NA,NA
-LOUISIANA,"ST. TAMMANY PARISH, LA",exact,St. Tammany,NA,NA,stopgap exact row; prefer engine fix #3; Covington 69%,proposed,NA,NA
-LOUISIANA,"OAK GENERAL AREA, NON-SPECIFIC",ga_code,Allen,NA,NA,Oakdale 58%,proposed,NA,NA
-LOUISIANA,FEDERAL DETENTION CENTER - OAKDALE,exact,Allen,NA,NA,Oakdale 88%,proposed,NA,NA
-WASHINGTON,SEATTLE NON-DETAINED DOCKET,exact,King,NA,NA,"Seattle FO in Tukwila, King County; Tukwila 44%",proposed,NA,NA
-WASHINGTON,SEATTLE FUG OPS,exact,King,NA,NA,fug-ops convention: city-named -> office county; Seattle/Kent spread,proposed,NA,NA
-WASHINGTON,YAKIMA NON DETAINED DOCKET,exact,Yakima,NA,NA,Yakima 83%,proposed,NA,NA
-WASHINGTON,Spokane CAP,exact,Spokane,NA,NA,Spokane 59%,proposed,NA,NA
-WASHINGTON,FEDERAL DETENTION CENTER (FDC),exact,King,NA,NA,VERIFY: SEA FDC at SeaTac; Seatac 70%,proposed,NA,NA
-WASHINGTON,"TAC GENERAL AREA, NON-SPECIFIC",ga_code,Pierce,NA,NA,Tacoma sub-office; Tacoma 60%,proposed,NA,NA
+LOUISIANA,"ST. CHARLES PARISH, LA",exact,St. Charles,NA,NA,stopgap exact row; prefer engine fix #3; Saint Rose 56%, automatically rejected because of "prefer engine fix" rejected,Sabrina,12-11-2026
+LOUISIANA,"VVS GENERAL AREA, NON-SPECIFIC",ga_code,Bossier,NA,NA,Bossier City 50%,verified,Sabrina,12-11-2026
+LOUISIANA,"JNA GENERAL AREA, NON-SPECIFIC",ga_code,LaSalle,NA,NA,Jena sub-office; Jena 24%,verified,Sabrina,12-11-2026
+LOUISIANA,"ORLEANS PARISH, LA",exact,Orleans,NA,NA,stopgap exact row; prefer engine fix #3; New Orleans 92%,rejected,Sabrina,12-11-2026
+LOUISIANA,"ST. TAMMANY PARISH, LA",exact,St. Tammany,NA,NA,stopgap exact row; prefer engine fix #3; Covington 69%,rejected,Sabrina,12-11-2026
+LOUISIANA,"OAK GENERAL AREA, NON-SPECIFIC",ga_code,Allen,NA,NA,Oakdale 58%,verified,Sabrina,12-11-2026
+LOUISIANA,FEDERAL DETENTION CENTER - OAKDALE,exact,Allen,NA,NA,Oakdale 88%,verified,Sabrina,12-11-2026
+WASHINGTON,SEATTLE NON-DETAINED DOCKET,exact,King,NA,NA,"Seattle FO in Tukwila, King County; Tukwila 44%",verified,Sabrina,12-11-2026
+WASHINGTON,SEATTLE FUG OPS,exact,King,NA,NA,fug-ops convention: city-named -> office county; Seattle/Kent spread,ICE Seattle field office base and both cities are in King County,verified,Sabrina,12-11-2026
+WASHINGTON,YAKIMA NON DETAINED DOCKET,exact,Yakima,NA,NA,Yakima 83%, ICE ERO sub-office in Yakima (Yakima County),verified,Sabrina,12-11-2026
+WASHINGTON,Spokane CAP,exact,Spokane,NA,NA,Spokane 59%,verified sub-office in Spokane,verified,Sabrina,12-11-2026
+WASHINGTON,FEDERAL DETENTION CENTER (FDC),exact,King,NA,NA,VERIFY: SEA FDC at SeaTac; Seatac 70%,verified,Sabrina,12-11-2026
+WASHINGTON,"TAC GENERAL AREA, NON-SPECIFIC",ga_code,Pierce,NA,NA,Tacoma sub-office; Tacoma 60%,City evidence: Tacoma 60%. TAC = ICE ERO Tacoma sub-office / NWIPC, 1623 East J St, Tacoma, WA 98421 (ICE.gov listing) = Pierce County, WA (FIPS 53053),verified,Sabrina,12-11-2026
 WASHINGTON,YAKIMA Fug Ops,exact,Yakima,NA,NA,Yakima 69%,proposed,NA,NA
 WASHINGTON,"FDL GENERAL AREA, NON-SPECIFIC",ga_code,NA,NA,NA,VERIFY: Ferndale/Bellingham sub-office (Whatcom)?; Bellingham 24%,proposed,NA,NA
 WASHINGTON,SEA CAP,exact,King,NA,NA,Seattle/SeaTac,proposed,NA,NA
