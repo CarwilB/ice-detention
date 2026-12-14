@@ -1,0 +1,97 @@
+---
+# Provenance metadata for The GEO Group facility table extracted from its 2025 Form 10-K
+
+source:
+  title: "The GEO Group, Inc. — Form 10-K for the fiscal year ended December 31, 2025"
+  institution: "The GEO Group, Inc. (SEC CIK 0000923796)"
+  origin: "SEC EDGAR filing 0001193125-26-071747"
+  notes: >
+    Item 1 (Business) of GEO's annual report lists every facility the company
+    owns or manages, organized by segment and region, with contracted bed
+    capacity, primary customer, facility type, security level, and contract
+    terms. Used here as an independent corporate-side source of facility
+    identities and capacities to cross-check against the ICE-derived roster.
+
+filing:
+  url: "https://www.sec.gov/Archives/edgar/data/923796/000119312526071747/geo-20251231.htm"
+  form: "10-K"
+  accession_number: "0001193125-26-071747"
+  filed: "2026-02-25"
+  period_of_report: "2025-12-31"
+  data_as_of: "2025-12-31"
+  format: "HTML"
+
+  access_note: >
+    SEC requires a compliant User-Agent header (name + contact email) on
+    requests to sec.gov. The scrape uses
+    "AcademicResearch/1.0 on behalf of Carwil Bjork-James (c.bjork-james@vanderbilt.edu)".
+
+method:
+  script: "src/geo-group-scrape-10k.R"
+  packages: [httr, rvest, dplyr, tidyr, stringr, purrr, readr]
+  parsing: >
+    Item 1 facility tables are identified by matching table text for
+    "Facility Name", "Primary Customer", and "Security Level"/"Managed"
+    (9 tables matched). Rows are parsed cell-by-cell rather than positionally,
+    so colspan spacer shifts do not corrupt columns. Three row shapes are
+    handled: single-cell section banners (filled down as raw_section_header),
+    idle-facility rows (Name, Capacity, "Idle", [Tenure]), and standard
+    9-column facility rows.
+  known_limits:
+    - >
+      4 rows report capacity "N/A" (capacity is NA): rows 10, 24, 70, 87 of
+      the raw tibble (see readr::parse_number warnings on rerun).
+    - >
+      facility names are NOT split into name/city/state columns;
+      facility_clean carries the full "Name, City, ST" string, and some rows
+      (e.g. "Delaney Hall Facility") have no location suffix at all.
+    - >
+      footnotes (parenthesized reference markers, e.g. "(2)" = leased) are
+      stripped from facility_clean and kept in the footnotes column.
+    - >
+      capacities are contracted beds as reported by GEO, which can differ
+      from ICE's guaranteed-minimum figures.
+
+outputs:
+  - file: "data/geo_facilities_10k_2025.rds"
+    description: "Cleaned tibble, 91 rows x 18 columns."
+  - file: "data/geo_facilities_10k_2025.csv"
+    description: "Same table as CSV."
+
+columns:
+  table_id: "Index of the matched Item 1 facility table (1–9)."
+  raw_section_header: "Section banner carried down (e.g. 'Secure Services — Western Region:'); NA on data rows."
+  facility_raw: "Facility cell as printed, including parenthesized footnote markers."
+  capacity_raw: "Capacity cell as printed ('1,940', 'Idle', 'N/A')."
+  primary_customer: "Agency holding detainees/residents (ICE, USMS, BOP, state DOCs, county, 'Idle', 'Third Party Tenant')."
+  facility_type: "GEO's own type label (Federal Detention, State Correctional, Community Corrections, Idle, N/A, ...)."
+  security_level: "Security levels accepted (NA for Idle rows)."
+  contract_start: "Contract start date(s) as printed; multiple contracts separated by '/'."
+  base_period: "Base contract term(s)."
+  renewal_options: "Renewal options as printed."
+  tenure: "Owned or Managed."
+  segment: "Derived: U.S. Secure Services / Reentry Services / International Services."
+  region: "Derived GEO region (Western/Central/Eastern; or country for International)."
+  footnotes: "Reference-marker numbers stripped from the facility name (e.g. '2' = leased)."
+  facility_clean: "Facility name with city/state suffix and footnote markers retained as a single string."
+  country: "United States / Australia / South Africa."
+  capacity: "Contracted bed capacity as numeric (NA for 'N/A')."
+  is_ice: "TRUE if primary_customer contains 'ICE' (22 rows)."
+
+ice_identification:
+  rule: "str_detect(primary_customer, 'ICE')"
+  customer_spellings:
+    - "ICE"
+    - "ICE - IGA"
+    - "ICE-IGA"
+    - "ICE / USMS"
+    - "USMS / ICE"
+  n_facilities: 22
+  notes: >
+    The customer field, not facility_type, identifies ICE use: no single
+    facility_type value isolates ICE facilities. The 22 ICE-customer rows span
+    Federal Detention (16), State Correctional (3: Mesa Verde, Pine Prairie,
+    South Louisiana), Local & Federal Detention (1: Montgomery), Local
+    Correctional (1: Joe Corley), and Federal Correctional (1: Moshannon
+    Valley). facility_type "Federal Detention" also covers USMS-only rows and
+    must not be used alone as an ICE filter.

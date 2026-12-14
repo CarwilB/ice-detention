@@ -1,0 +1,70 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ice-detention//GEO 10-K watch installer//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:geo-10k-watch-install-20270215@ice-detention
+DTSTAMP:20261214T204040Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Install daily EDGAR check for a new GEO Group 10-K
+DESCRIPTION:GOAL: start a daily launchd job that checks SEC EDGAR for a new
+  GEO Group 10-K. The FY2025 10-K was filed 2026-02-25 (accession 000119312
+ 5-26-071747)\; the next one is due ~late Feb 2027.\n\nSTEP 1 - Both files 
+ are already saved in the repo: scripts/geo-10k-watch.R (watcher\; full sou
+ rce below) and scripts/geo-10k-watch.plist (launchd config\, runs daily at
+  09:00). If missing\, create them with exactly this content:\n---8<--- scr
+ ipts/geo-10k-watch.R ---\n#!/usr/bin/env Rscript\n# geo-10k-watch.R — dail
+ y check for a new GEO Group 10-K on SEC EDGAR.\n# Installed via the Feb 15
+  reminder (scripts/geo-10k-watch-start.ics).\n# Compares the most recent 1
+ 0-K accession number on EDGAR against a state\n# file\; on a new filing\, 
+ logs it\, downloads the primary document to\n# data/geo/\, updates the sta
+ te file\, and sends a macOS notification.\n# Safe to run repeatedly — it n
+ o-ops when nothing has changed.\n\nua <- "AcademicResearch/1.0 on behalf o
+ f Carwil Bjork-James (c.bjork-james@vanderbilt.edu)"\ncik <- "0000923796" 
+ # The GEO Group\, Inc.\n\nsetwd("/Users/bjorkjcr/Dropbox/R/ice-detention")
+ \ndir.create("data/geo"\, showWarnings = FALSE)\nstate_file <- "data/geo/w
+ atch-state.tsv" # one line: accession<TAB>filingDate\nlog_file <- "data/ge
+ o/watch.log"\nlog <- function(...) cat(format(Sys.time())\, ...\, "\\n"\, 
+ file = log_file\, append = TRUE)\n\n# cron starts in $HOME\, where .Rprofi
+ le does not load renv — activate explicitly\nif (file.exists("renv/activat
+ e.R")) source("renv/activate.R")\n\n# Known latest filing at install time:
+  FY2025 10-K\, filed 2026-02-25\nif (!file.exists(state_file)) {\n  writeL
+ ines("0001193125-26-071747\\t2026-02-25"\, state_file)\n}\n\nfail <- funct
+ ion(e) {\n  log("ERROR"\, conditionMessage(e))\n  quit(save = "no"\, statu
+ s = 1)\n}\ntmp <- tempfile(fileext = ".json")\ntryCatch(\n  download.file(
+ \n    sprintf("https://data.sec.gov/submissions/CIK%s.json"\, cik)\, tmp\,
+ \n    headers = c("User-Agent" = ua)\, mode = "wb"\, quiet = TRUE\n  )\,\n
+   error = fail\n)\n\nrec <- jsonlite::fromJSON(tmp\, simplifyVector = TRUE
+ )$filings$recent\ni <- which(rec$form == "10-K")[1] # filings are reverse-
+ chronological\naccession <- rec$accessionNumber[i]\nfiling_date <- rec$fil
+ ingDate[i]\ndocument <- rec$primaryDocument[i]\n\nknown_acc <- strsplit(re
+ adLines(state_file)[1]\, "\\t"\, fixed = TRUE)[[1]][1]\nif (identical(acce
+ ssion\, known_acc)) {\n  quit(save = "no"\, status = 0) # nothing new\n}\n
+ \nlog("NEW"\, accession\, filing_date)\nacc_nodash <- gsub("-"\, ""\, acce
+ ssion\, fixed = TRUE)\ndest <- file.path("data/geo"\, paste0("geo-10k-"\, 
+ filing_date\, ".htm"))\ntryCatch(\n  download.file(\n    sprintf(\n      "
+ https://www.sec.gov/Archives/edgar/data/%s/%s/%s"\, cik\, acc_nodash\, doc
+ ument\n    )\,\n    dest\, headers = c("User-Agent" = ua)\, mode = "wb"\, 
+ quiet = TRUE\n  )\,\n  error = fail\n)\nwriteLines(paste(accession\, filin
+ g_date\, sep = "\\t")\, state_file)\nsystem(sprintf(\n  "osascript -e 'dis
+ play notification \\"GEO Group 10-K filed %s (%s)\, saved to data/geo/\\" 
+ with title \\"New GEO 10-K\\"'"\,\n  filing_date\, accession\n))\n--->8---
+ \n\nSTEP 2 - Test once (should exit silently\, exit code 0\; it seeds data
+ /geo/watch-state.tsv):\n/usr/local/bin/Rscript /Users/bjorkjcr/Dropbox/R/i
+ ce-detention/scripts/geo-10k-watch.R && echo OK\nIf Rscript is not there\,
+  find it with: which Rscript\n\nSTEP 3 - Install the launchd agent:\ncp /U
+ sers/bjorkjcr/Dropbox/R/ice-detention/scripts/geo-10k-watch.plist ~/Librar
+ y/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents
+ /geo-10k-watch.plist\nVerify with: launchctl list | grep geo-10k-watch\n\n
+ STEP 4 - On a new filing the script appends to data/geo/watch.log\, downlo
+ ads the filing to data/geo/geo-10k-<filingDate>.htm\, updates data/geo/wat
+ ch-state.tsv\, and pops a macOS notification. Then register the new file i
+ n the pipeline (see data/geo-group-10k.yml) and extend src/geo-group-scrap
+ e-10k.R if the table layout changed.\nNo uninstall needed: the agent no-op
+ s until the next annual filing (1 SEC request/day).
+URL:https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=00009237
+ 96&type=10-K
+END:VEVENT
+END:VCALENDAR
