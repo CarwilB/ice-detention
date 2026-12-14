@@ -276,25 +276,28 @@ classify_facility_type <- function(facility_type_detailed, .verbose=FALSE) {
   result
 }
 
+# rowSums(..., na.rm = TRUE), but NA when every input is NA. A row with all
+# cells blank (e.g. Folkston Main/Annex in the FY19 spreadsheet) is "not
+# reported", not a genuine zero.
+.na_preserving_rowsum <- function(cols) {
+  if (ncol(cols) == 0) return(rep(NA_real_, nrow(cols)))
+  dplyr::if_else(
+    rowSums(is.na(cols)) == ncol(cols),
+    NA_real_,
+    rowSums(cols, na.rm = TRUE)
+  )
+}
+
 aggregate_facilities_data <- function(facilities_data) {
   facilities_data |>
     dplyr::mutate(
-      sum_classification_levels = rowSums(
-        dplyr::select(dplyr::pick(dplyr::everything()),
-                      dplyr::starts_with("adp_detainee_classification_level_")),
-        na.rm = TRUE
-      ),
-      sum_criminality_levels = rowSums(
-        dplyr::select(dplyr::pick(dplyr::everything()),
-                      dplyr::starts_with("adp_criminality_")),
-        na.rm = TRUE
-      ),
-      sum_threat_levels = rowSums(
-        dplyr::select(dplyr::pick(dplyr::everything()),
-                      dplyr::starts_with("adp_ice_threat_level_") |
-                        dplyr::starts_with("adp_no_ice_threat_level")),
-        na.rm = TRUE
-      )
+      sum_classification_levels = .na_preserving_rowsum(
+        dplyr::pick(dplyr::starts_with("adp_detainee_classification_level_"))),
+      sum_criminality_levels = .na_preserving_rowsum(
+        dplyr::pick(dplyr::starts_with("adp_criminality_"))),
+      sum_threat_levels = .na_preserving_rowsum(
+        dplyr::pick(dplyr::starts_with("adp_ice_threat_level_") |
+                      dplyr::starts_with("adp_no_ice_threat_level")))
     ) |>
     dplyr::mutate(
       share_non_crim = (adp_criminality_male_non_crim + adp_criminality_female_non_crim) /

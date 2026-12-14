@@ -23,10 +23,13 @@ year_order <- c("FY10", "FY11", "FY12", "FY13", "FY14", "FY15", "FY16", "FY17",
 do_not_merge_pairs <- function() {
   tibble::tribble(
     ~name_a,                              ~name_b,
-    "Folkston Main IPC",                  "Annex - Folkston IPC",
-    "Folkston Main IPC",                  "Folkston Annex IPC",
-    "Main - Folkston IPC (D Ray James)",  "Annex - Folkston IPC",
-    "Main - Folkston IPC (D Ray James)",  "Folkston Annex IPC",
+        # Folkston GA (31537): three distinct facilities along Hwy 252 — the ICE
+    # Processing Center (3026), its Annex (3424), and the D. Ray James
+    # Correctional Institution (3262), reactivated for ICE in 2025. Similar
+    # addresses would fuse the clusters in pass 2, so block every cross-pair.
+    "Folkston ICE Processing Center",         "Folkston ICE Processing Center Annex",
+    "D. Ray James Correctional Institution",  "Folkston ICE Processing Center",
+    "D. Ray James Correctional Institution",  "Folkston ICE Processing Center Annex",
     "Joe Corley Processing Center",       "Montgomery ICE Processing Center",
     "Joe Corley ICE Processing Center",   "Montgomery ICE Processing Center",
     # Two distinct facilities on the same street (Doremus Ave, Newark NJ 07105):
@@ -270,6 +273,10 @@ build_facility_crosswalk <- function(facilities_data_list, id_registry) {
       .join_city  = normalize_join_key(canonical_city),
       .join_state = normalize_join_key(canonical_state)
     ) |>
+    # A canonical can carry more than one registry pin row (one per detloc,
+    # e.g. 139: FIPCDGA + GADRYJM); collapse to one row per canonical so the
+    # name-keyed freeze joins below never duplicate clusters.
+    dplyr::distinct(canonical_id, .keep_all = TRUE) |>
     dplyr::select(frozen_id = canonical_id, .join_name, .join_city, .join_state)
 
   canonical_ids_norm <- canonical_names |>

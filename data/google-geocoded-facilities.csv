@@ -157,7 +157,7 @@ canonical_id,address_string,google_lat,google_lon
 183,"1800 Ridgemar Drive, Cleburne, TX, 76031, USA",32.3742348,-97.3884638
 184,"2201 23rd St NE, Willmar, MN, 56201, USA",45.1457492,-95.0139765
 185,"3050 Justice Way, Kankakee, IL, 60901, USA",41.0756796,-87.8581207
-186,"9747 NW Conant Avenue, Kansas City, MO, 64153, USA",39.2686641,-94.67557459999999
+186,"9747 NW Conant Avenue, Kansas City, MO, 64153, USA",39.2686641,-94.6755746
 188,"810 Commerce Street, Karnes City, TX, 78118, USA",28.8837901,-97.9119663
 190,"409 FM 1144, Karnes City, TX, 78118, USA",28.8849772,-97.9008355
 191,"409 FM 1144, Karnes City, TX, 78118, USA",28.8849772,-97.9008355
@@ -352,7 +352,6 @@ canonical_id,address_string,google_lat,google_lon
 404,"Avenue C Psc 1005 Box 55, Fpo, FL, 34009, USA",26.747884,-80.9089789
 405,"100 Highway Terrace, Leavenworth, KS, 66048, USA",39.2719467,-94.8916168
 1001,"254 Peachtree Street Southwest, Atlanta, GA, 30303, USA",33.7475641,-84.3955253
-1002,"3423 Highway 252 East, Folkston, GA, 31537, USA",30.8749079,-81.9806924
 1003,"5555 Giant Highway, Richmond, CA, 94806, USA",37.9950562,-122.3539701
 1004,"12500 Bruceville Road, Elk Grove, CA, 95757, USA",38.3060244,-121.4234753
 1005,"10 Mcgregor Range Road, Chaparral, NM, 88081, USA",32.0785912,-106.278468
@@ -463,7 +462,6 @@ canonical_id,address_string,google_lat,google_lon
 1110,"691 Institution Rd., Defuniak Springs, FL, 32433, USA",30.7786203,-86.1026455
 1111,"900 N. Rock Rd., Fort Pierce, FL, 34945, USA",27.4533225,-80.40997569999999
 1112,"1000 Jim Hammock Dr., Mcrae, GA, 31055, USA",32.0544901,-82.8773887
-1113,"3262 Highway 252, Folkston, GA, 31537, USA",30.8740285,-81.97946449999999
 1114,"624 Main St., Gooding, ID, 83330, USA",42.9389907,-114.7122011
 1115,"425 Shoshone Street North, Twin Falls, ID, 83301, USA",42.5587228,-114.4675562
 1116,"911 Casey Avenue, Mount Vernon, IL, 62864, USA",38.3142597,-88.9026743

@@ -115,8 +115,9 @@ canonical_id,canonical_name,canonical_city,canonical_state,detloc
 135,Florence Staging Facility,Florence,AZ,NA
 136,Florida Soft-Sided Facility,Ochopee,FL,NA
 137,Floyd County Jail,Rome,GA,NA
-138,Folkston Annex IPC,Folkston,GA,NA
-139,Folkston ICE Processing Center,Folkston,GA,NA
+138,Folkston ICE Processing Center Annex,Folkston,GA,FIPCAGA
+139,D. Ray James Correctional Institution,Folkston,GA,FIPCDGA
+139,D. Ray James Correctional Institution,Folkston,GA,GADRYJM
 141,Forsyth County Jail,Winston-Salem,NC,NA
 142,Franklin County House of Correction,Greenfield,MA,NA
 143,Franklin County Jail,Chambersburg,PA,NA
@@ -193,7 +194,7 @@ canonical_id,canonical_name,canonical_city,canonical_state,detloc
 222,Lubbock County Detention Center,Lubbock,TX,NA
 223,Madison County Jail,Canton,MS,NA
 224,Mahoning County Jail,Youngstown,OH,NA
-225,Folkston Main IPC,Folkston,GA,NA
+225,Folkston ICE Processing Center,Folkston,GA,FIPCMGA
 226,Marion County Jail,Indianapolis,IN,NA
 227,Marshall County Jail,Marshalltown,IA,NA
 228,Martin County Jail,Stuart,FL,NA
@@ -352,7 +353,7 @@ canonical_id,canonical_name,canonical_city,canonical_state,detloc
 404,Migrant Ops Center Main A,Fpo,FL,NA
 405,Midwest Regional Reception Center,Leavenworth,KS,NA
 1001,Atlanta City Detention Center,Atlanta,GA,NA
-1002,Folkston ICE Processing Center (D. Ray James),Folkston,GA,NA
+1002,NA,NA,NA,NA
 1003,Contra Costa County Jail West,Richmond,CA,NA
 1004,Rio Cosumnes Correctional. Center,Elk Grove,CA,NA
 1005,Otero County Prison Facility,Chaparral,NM,NA
@@ -463,7 +464,7 @@ canonical_id,canonical_name,canonical_city,canonical_state,detloc
 1110,Walton County D.O.C.,Defuniak Springs,FL,WALTNFL
 1111,St. Lucie County Jail,Fort Pierce,FL,STLUCFL
 1112,"McRae Correctional Facility, CCA",Mcrae,GA,BOPRAE
-1113,D. Ray James Prison,Folkston,GA,GADRYJM
+1113,NA,NA,NA,NA
 1114,Gooding County Jail,Gooding,ID,GOODCID
 1115,Twin Falls County Jail,Twin Falls,ID,TFALLID
 1116,Jefferson County Jail,Mount Vernon,IL,JEFFEIL
@@ -613,6 +614,7 @@ canonical_id,canonical_name,canonical_city,canonical_state,detloc
 1261,Bartow Co Jail,Cartersville,GA,BARTOGA
 1262,Lexington Processing @ Fayette Co,Lexington,KY,LEXFCKY
 1263,Hernando County Jail,Brooksville,FL,HERNAFL
+1264,NA,NA,NA,NA
 2181,Montgomery Hold Room,Montgomery,AL,MGAHOLD
 2182,Berks Hold Room,Leesport,PA,BRKHOLD
 2183,Eden Det Ctr Hold Room,Eden,TX,EDNHOLD

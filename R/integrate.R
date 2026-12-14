@@ -13,9 +13,11 @@
 #
 # Populated from the interactive matching session (2026-03-21). Each row is a
 # DMCP facility that didn't match in Pass 1 but was confirmed by address review.
-# Two facilities with different street addresses in adjacent complexes
-# (JAMESGA, OTROPNM) are deliberately left unmatched pending confirmation of
-# separate DETLOC codes for their companion buildings.
+# JAMESGA was resolved 2026-12-12: it is the Folkston Main IPC under its
+# pre-April-2017 detloc (Vera lists it as "Main Folkston IPC Drjames"; the Dec
+# 2016 780-bed GEO contract and DDP daily counts align with the Main). One
+# facility (OTROPNM) is still deliberately unmatched pending confirmation of a
+# separate DETLOC code for its companion building.
 
 dmcp_manual_matches <- function() {
   tibble::tribble(
@@ -34,6 +36,11 @@ dmcp_manual_matches <- function() {
     "PINEPLA", 292L, "address identical — Pine Prairie Correctional Center → Pine Prairie ICE Processing Center",
     "TRICOIL", 304L, "address identical — Tri-County Detention Center → Pulaski County Jail",
     "STCDFTX", 343L, "address identical — South Texas Detention Complex → South Texas ICE Processing Center",
+    # Resolved 2026-12-12: same facility as canonical 225 — JAMESGA was the
+    # pre-April-2017 detloc for the Folkston ICE Processing Center (Main),
+    # re-coded to FIPCMGA; the faclist17 3423 address is an ICE registry
+    # inconsistency (annual stats use 3026 Hwy 252 East).
+    "JAMESGA", 225L, "same facility as Folkston Main IPC (225) — old detloc, re-coded to FIPCMGA",
     # "CCADCAZ" removed: CCA Central Arizona (1155 N Pinal Pkwy) and Central Arizona
     # Florence Correctional Complex (1100 Bowling Rd) are distinct facilities at
     # different addresses. CCADCAZ will be assigned a new canonical ID from 1001+.
@@ -114,7 +121,9 @@ build_dmcp_canonical_map <- function(faclist15, faclist17, facility_crosswalk,
                       by = "detloc") |>
     dplyr::left_join(
       id_registry |>
-        dplyr::select(canonical_id, canonical_name, canonical_city, canonical_state),
+        dplyr::select(canonical_id, canonical_name, canonical_city, canonical_state) |>
+        # one row per canonical (multi-pin canonicals have extra detloc rows)
+        dplyr::distinct(canonical_id, .keep_all = TRUE),
       by = "canonical_id"
     ) |>
     dplyr::select(detloc, source, canonical_id, canonical_name,

@@ -82,7 +82,20 @@ clean_facility_names <- function(x) {
     "Torrance/Estancia, New Mexico" = "Torrance County Detention Facility",
     "Houston Contract Detention Facility" = "Houston Processing Center",
     "Elizabeth Contract Detention Facility" = "Elizabeth Detention Center",
-    "Folkston D Ray ICE Processing Center" = "Folkston ICE Processing Center",
+        # Folkston GA: three distinct facilities along Hwy 252. ICE's raw
+    # "Folkston D Ray ICE Processing Ctr" is the D. Ray James Correctional
+    # Institution (GEO, reactivated for ICE in 2025); the Main and Annex
+    # variants get the facility's common name. The faclist17 JAMESGA label
+    # also collapses to the Main's common name.
+    "Folkston D Ray ICE Processing Center" = "D. Ray James Correctional Institution",
+    "Folkston Main IPC" = "Folkston ICE Processing Center",
+    # NOTE: str_replace_all keys are regex — escape the literal parentheses,
+    # or these patterns silently fail and the pass-2 transitive merge fuses
+    # the Folkston clusters (see do_not_merge_pairs).
+    "Main - Folkston IPC \\(D Ray James\\)" = "Folkston ICE Processing Center",
+    "Folkston Annex IPC" = "Folkston ICE Processing Center Annex",
+    "Annex - Folkston IPC" = "Folkston ICE Processing Center Annex",
+    "Folkston ICE Processing Center \\(D\\. Ray James\\)" = "Folkston ICE Processing Center",
     "Robert A Deyton Detention Facility" = "Robert A. Deyton Detention Center",
     "Berlin Federal. Correctional. Institution." = "Berlin Federal Correctional Institution",
     "Burleigh County" = "Burleigh County Detention Center",

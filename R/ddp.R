@@ -199,6 +199,13 @@ ddp_confirmed_keyword_ids <- function() {
 # Returns one row per (canonical_id, detloc) pair:
 #   canonical_id | detloc | ddp_name | match_type | ddp_role
 
+# DDP codes superseded by a newer code for the same facility (e.g. GADRYJM
+# "D. Ray James Prison", the pre-2025 code for the D. Ray James Correctional
+# Institution, now reported as FIPCDGA). Pinned rows for these codes keep
+# the data keyed to the right canonical but carry ddp_role "legacy" so
+# build_detloc_lookup()'s 1:1 filter keeps the current code instead.
+ddp_legacy_codes <- function() c("GADRYJM")
+
 build_ddp_canonical_map <- function(id_registry, dmcp_canonical_map,
                                      ddp_codes) {
   # Scope: canonical facilities NOT already matched via DMCP.
@@ -348,15 +355,25 @@ build_ddp_canonical_map <- function(id_registry, dmcp_canonical_map,
 
   # Pinned canonicals: their own DDP code is a known 1:1 match (from the
   # registry's detloc column); no fuzzy search needed.
+  # A canonical may also carry a DMCP-era code (e.g. Folkston Main IPC 225:
+  # JAMESGA via the DMCP manual match, FIPCMGA via this pin) — the pin is
+  # still emitted so the DDP code stays attached to the panel canonical;
+  # build_detloc_lookup() deduplicates per canonical with DDP > DMCP
+  # priority. Same-code cases (CCADCAZ → 1210) are harmless duplicates that
+  # the same dedup resolves. A canonical may also hold several DDP pin rows
+  # (one per detloc, e.g. 139: FIPCDGA + GADRYJM); superseded codes carry
+  # ddp_role "legacy" so the 1:1 lookup keeps the current code.
   pinned_all <- id_registry |>
-    dplyr::filter(!is.na(detloc), !(canonical_id %in% dmcp_matched_ids)) |>
+    dplyr::filter(!is.na(detloc)) |>
     dplyr::left_join(ddp_unique, by = c("detloc" = "detention_facility_code")) |>
     dplyr::transmute(canonical_id, detloc,
                      ddp_name = detention_facility,
                      match_type = "pinned",
                      # ddp_role "sole" so the row flows through
-                     # build_detloc_lookup()'s 1:1 filter like other DDP rows
-                     ddp_role = "sole")
+                     # build_detloc_lookup()'s 1:1 filter like other DDP
+                     # rows; "legacy" pins stay in the full lookup only
+                     ddp_role = ifelse(detloc %in% ddp_legacy_codes(),
+                                       "legacy", "sole"))
 
   # ── Combine ──────────────────────────────────────────────────────────────
   ddp_map <- dplyr::bind_rows(exact_all, county_all, keyword_all, pinned_all) |>
@@ -745,7 +762,8 @@ build_ddp_facility_canonical <- function(ddp_codes, detloc_lookup_full,
   if (nrow(new_pins) > 0) {
     registry_path <- here::here("data/canonical_id_registry.csv")
     updated_registry <- dplyr::bind_rows(id_registry, new_pins) |>
-      dplyr::distinct(canonical_id, .keep_all = TRUE) |>
+      # (canonical_id, detloc): a canonical may hold several pin rows
+      dplyr::distinct(canonical_id, detloc, .keep_all = TRUE) |>
       dplyr::arrange(canonical_id)
     readr::write_csv(updated_registry, registry_path)
     cli::cli_inform(
