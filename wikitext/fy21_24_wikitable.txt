@@ -684,7 +684,18 @@
 |
 |Female/Male
 |-
-|Folkston Annex IPC
+|Folkston ICE Processing Center
+|Active (FY17 – FY24)
+|[[Folkston, GA]]
+|[[Georgia (U.S. state)|GA]]
+|Dedicated migrant detention center
+|DIGSA
+|[[GEO Group]]
+|630
+|544
+|Male
+|-
+|Folkston ICE Processing Center Annex
 |Active (FY19 – FY24)
 |[[Folkston, GA]]
 |[[Georgia (U.S. state)|GA]]
@@ -693,17 +704,6 @@
 |[[GEO Group]]
 |241
 |338
-|Male
-|-
-|Folkston Main IPC
-|Active (FY19 – FY24)
-|[[Folkston, GA]]
-|[[Georgia (U.S. state)|GA]]
-|Dedicated migrant detention center
-|DIGSA
-|[[GEO Group]]
-|630
-|544
 |Male
 |-
 |Freeborn County Adult Detention Center
@@ -1465,7 +1465,7 @@
 |10
 |Female/Male
 |-
-|Prairieland Detention Center
+|[[Prairieland Detention Center]]
 |Active (FY17 – FY24)
 |[[Alvarado, TX]]
 |[[Texas|TX]]

@@ -41,11 +41,43 @@ state_pushpin_map["Cuba"] <- "Cuba"
 
 #' Per-file metadata for ICE annual detention stats (FY19–FY26).
 #'
-#' One row per fiscal year with local file path, download URL, data-as-of date,
-#' and a Wikipedia {{Cite web}} template string.
+#' One row per fiscal year (plus the two February FY26 snapshots) with local
+#' file path, download URL, data-as-of date, and a Wikipedia {{Cite web}}
+#' template string. The FY26 row points at the July 20, 2026 file, which is
+#' what the panel's FY26 data comes from; the FY26a/FY26b rows exist so
+#' facilities dropped from the July file can cite the February snapshot their
+#' data actually comes from. The Feb 2 file is dead on ice.gov, so its row
+#' carries Wayback Machine archive parameters (capture verified byte-identical
+#' to the local file).
+#'
+#' The Feb 12 file (FY26b) is dead on ice.gov and has no Wayback capture; it
+#' is preserved as an Internet Archive item,
+#' https://archive.org/details/fy-26-detention-stats-02122026 (uploaded
+#' 2026-12-14; the item's xlsx MD5-matches our local file), and cited via
+#' archive-url.
+
+# {{Cite web}} template with optional Wayback archive parameters.
+.cite_web <- function(title, date, url,
+                      archive_url = NA_character_,
+                      archive_date = NA_character_) {
+  archive <- ifelse(!is.na(archive_url),
+                    paste0(" | archive-url = ", archive_url,
+                           " | archive-date = ", archive_date),
+                    "")
+  glue::glue(
+    '{{{{Cite web | publisher = U.S. Department of Homeland Security',
+    ' | last = U.S. Immigration and Customs Enforcement',
+    ' | title = {title}',
+    ' | date = {date}',
+    ' | url = {url}{archive} }}}}'
+  )
+}
+
 ice_source_info <- tibble::tibble(
-  year_name = c("FY19", "FY20", "FY21", "FY22", "FY23", "FY24", "FY25", "FY26"),
-  fiscal_year = 2019:2026,
+  year_name = c("FY19", "FY20", "FY21", "FY22", "FY23", "FY24", "FY25",
+                "FY26a", "FY26b", "FY26"),
+  fiscal_year = c(2019:2025, 2026, 2026, 2026),
+  snapshot = c(rep(NA_character_, 7), "a", "b", "c"),
   local_file = c(
     "data/ice/FY19-detentionstats.xlsx",
     "data/ice/FY20-detentionstats.xlsx",
@@ -54,7 +86,9 @@ ice_source_info <- tibble::tibble(
     "data/ice/FY23_detentionStats.xlsx",
     "data/ice/FY24_detentionStats.xlsx",
     "data/ice/FY25_detentionStats09242025.xlsx",
-    "data/ice/FY26_detentionStats02022026.xlsx"
+    "data/ice/FY26_detentionStats02022026.xlsx",
+    "data/ice/FY26_detentionStats_02122026.xlsx",
+    "data/ice/FY26_detentionStats07202026.xlsx"
   ),
   url = c(
     "https://www.ice.gov/doclib/detention/FY19-detentionstats.xlsx",
@@ -64,24 +98,35 @@ ice_source_info <- tibble::tibble(
     "https://www.ice.gov/doclib/detention/FY23_detentionStats.xlsx",
     "https://www.ice.gov/doclib/detention/FY24_detentionStats.xlsx",
     "https://www.ice.gov/doclib/detention/FY25_detentionStats09242025.xlsx",
-    "https://www.ice.gov/doclib/detention/FY26_detentionStats02022026.xlsx"
+    "https://www.ice.gov/doclib/detention/FY26_detentionStats02022026.xlsx",
+    "https://www.ice.gov/doclib/detention/FY26_detentionStats02122026.xlsx",
+    "https://www.ice.gov/doclib/detention/FY26_detentionStats07202026.xlsx"
   ),
+  archive_url = c(
+    rep(NA_character_, 7),
+    "https://web.archive.org/web/20260212023923/https://www.ice.gov/doclib/detention/FY26_detentionStats02022026.xlsx",
+    "https://archive.org/details/fy-26-detention-stats-02122026",
+    NA_character_
+  ),
+  archive_date = as.Date(c(
+    rep(NA, 7), "2026-02-12", "2026-12-14", NA
+  )),
   data_as_of = as.Date(c(
     "2019-09-30", "2020-09-30", "2021-09-30", "2022-09-30",
-    "2023-09-30", "2024-09-30", "2025-09-24", "2026-02-02"
+    "2023-09-30", "2024-09-30", "2025-09-24",
+    "2026-02-02", "2026-02-12", "2026-07-20"
   )),
   raw_target = paste0("facilities_raw$", year_name),
   clean_target = paste0("facilities_clean$", year_name),
   aggregated_target = paste0("facilities_aggregated$", year_name),
-  keyed_target = paste0("facilities_keyed$", year_name),
-  citation = glue::glue(
-    '{{{{Cite web | publisher = U.S. Department of Homeland Security',
-    ' | last = U.S. Immigration and Customs Enforcement',
-    ' | title = ICE Detention Statistics FY {fiscal_year}',
-    ' | date = {data_as_of}',
-    ' | url = {url} }}}}'
+  keyed_target = paste0("facilities_keyed$", year_name)
+) |>
+  dplyr::mutate(
+    citation = .cite_web(
+      paste0("ICE Detention Statistics FY ", fiscal_year),
+      data_as_of, url, archive_url, archive_date
+    )
   )
-)
 
 #' Per-source metadata for DMCP facility listings (covering FY10–FY17).
 #'
@@ -165,11 +210,22 @@ ice_citation <- function(years, source_info = ice_source_info) {
 #' FY19–FY26 use the annual ICE stats citations. FY10–FY17 use the DMCP
 #' faclist17 citation (primary source) with faclist15 as a fallback note.
 #'
+#' FY26 has three published snapshots; the panel's FY26 data comes from the
+#' July 20 file (the default), but facilities dropped from that file take
+#' their FY26 row from a February snapshot — pass `snapshot = "a"` or
+#' `snapshot = "b"` to cite the file the data actually comes from.
+#'
 #' @param fy Character fiscal year label, e.g. "FY26" or "FY10".
+#' @param snapshot Optional FY26 snapshot code ("a" = Feb 2, "b" = Feb 12);
+#'   ignored for other years.
 #' @return Character scalar: the citation template string, or NA if unknown.
-citation_for_fy <- function(fy) {
+citation_for_fy <- function(fy, snapshot = NULL) {
+  label <- fy
+  if (fy == "FY26" && !is.null(snapshot) && snapshot %in% c("a", "b")) {
+    label <- paste0("FY26", snapshot)
+  }
   # FY19–FY26: annual stats
-  ice_row <- ice_source_info[ice_source_info$year_name == fy, ]
+  ice_row <- ice_source_info[ice_source_info$year_name == label, ]
   if (nrow(ice_row) > 0) return(ice_row$citation[1])
 
   # FY10–FY17: DMCP listings (faclist17 is primary for all years)
@@ -934,7 +990,8 @@ build_wiki_list_table <- function(df, year_name = "FY26",
     dplyr::select(
       facility_name, facility_name_wiki, status, city, state,
       facility_type_wiki, authority, management, average_daily_population,
-      minimum_capacity, demographics
+      minimum_capacity, demographics,
+      dplyr::any_of("fy26_snapshot")  # kept for the February-snapshot refs below
     ) |>
     dplyr::mutate(
       # Article display conventions (sentence-case types, management links);
@@ -946,6 +1003,23 @@ build_wiki_list_table <- function(df, year_name = "FY26",
       average_daily_population = as.character(average_daily_population),
       minimum_capacity = as.character(minimum_capacity)
     )
+
+  # FY26 rows sourced from a February snapshot (facility absent from the
+  # July 20 file) cite that file instead of the table-level July citation.
+  # The full ref definitions live in fy25_26_source_note(); MediaWiki
+  # resolves named refs defined later on the page.
+  if ("fy26_snapshot" %in% names(out)) {
+    out <- out |>
+      dplyr::mutate(
+        average_daily_population = dplyr::if_else(
+          fy26_snapshot %in% c("a", "b"),
+          paste0(average_daily_population,
+                 '<ref name="ice-detention-fy26', fy26_snapshot, '"/>'),
+          average_daily_population
+        )
+      ) |>
+      dplyr::select(-fy26_snapshot)
+  }
 
   # Editor-learned cell overrides (refs, link fixes, management updates),
   # then editor-added rows absent from every ICE spreadsheet. Era tables
@@ -1325,18 +1399,30 @@ fy10_16_source_note <- function() {
 #'
 #' Composed from the existing citation metadata: the ICE annual stats
 #' citation covers FY19–FY26 (`ice_citation()`; the FY26 row points at the
-#' Feb 2 snapshot, the first FY26 file published), and the DMCP faclist17
-#' citation covers the pre-FY19 history used for status. Wrapped in named
-#' refs so per-cell citations can reuse them.
+#' July 20, 2026 snapshot), and the DMCP faclist17 citation covers the
+#' pre-FY19 history used for status. Also defines the two February-snapshot
+#' refs that `build_wiki_list_table()` appends to ADP cells of facilities
+#' dropped from the July file. Wrapped in named refs so per-cell citations
+#' can reuse them.
 #'
 #' @return Character scalar of wikitext.
 fy25_26_source_note <- function() {
-  ice_cite <- gsub(" }}", "}}", ice_citation(2019:2026), fixed = TRUE)
+  ice_cite   <- gsub(" }}", "}}", ice_citation(2019:2026), fixed = TRUE)
+  feb2_cite  <- gsub(" }}", "}}",
+                     citation_for_fy("FY26", snapshot = "a"), fixed = TRUE)
+  feb12_cite <- gsub(" }}", "}}",
+                     citation_for_fy("FY26", snapshot = "b"), fixed = TRUE)
   paste0(
     "Data from ICE Detention Management spreadsheets (except where cited ",
     "otherwise), with all current data from Fiscal year 2026, or 2025 if ",
     "not operating in 2026, and status sourced from presence or absence in ",
-    "prior years' data.",
+    "prior years' data. For facilities no longer listed in the July 2026 ",
+    "snapshot, the most recent data is from the February 12, 2026 file",
+    "<ref name=\"ice-detention-fy26b\">", feb12_cite, "</ref>",
+    ", or the February 2, 2026 file for facilities no longer listed there ",
+    "either",
+    "<ref name=\"ice-detention-fy26a\">", feb2_cite, "</ref>",
+    ".",
     "<ref name=\"ice-detention-fy19-fy26\">", ice_cite, "</ref>",
     "<ref name=\"ice-dmcp-faclist17\">", dmcp_source_info$citation[2], "</ref>"
   )

@@ -93,6 +93,139 @@ facility_block <- function(cid, facility_name, facility_city, facility_state,
   )
 }
 
+folkston_combined_infobox <- function(ids = c(225, 138)) {
+  # Combined complex infobox: Folkston Main (225) + Annex (138).
+  # D. Ray James Correctional Institution (139) is a separate facility and
+  # is deliberately excluded. ids[1] is the anchor (name, city, coordinates).
+  rows <- panel_facilities |> dplyr::filter(canonical_id %in% ids)
+  main <- rows |> dplyr::filter(canonical_id == ids[1])
+  stopifnot(nrow(main) == 1)
+
+  # Most recent panel row per facility (FY26 cascade)
+  panel_rows <- facilities_panel |>
+    dplyr::filter(canonical_id %in% ids) |>
+    dplyr::mutate(year_rank = match(fiscal_year, year_order)) |>
+    dplyr::group_by(canonical_id) |>
+    dplyr::slice_max(year_rank, n = 1, with_ties = FALSE) |>
+    dplyr::ungroup()
+
+  pres <- facility_presence |> dplyr::filter(canonical_id %in% ids)
+  is_open  <- any(pres$last_seen == dplyr::last(year_order[year_order %in% names(pres)]))
+  first_fy <- pres$first_seen[which.min(match(pres$first_seen, year_order))]
+
+  geo <- facilities_geocoded |> dplyr::filter(canonical_id == ids[1])
+
+  former <- facility_crosswalk |>
+    dplyr::filter(canonical_id %in% ids) |>
+    dplyr::pull(facility_name) |>
+    unique() |>
+    setdiff(rows$canonical_name)
+
+  managed_by <- facilities_fy26_wiki |>
+    dplyr::filter(canonical_id %in% ids, !is.na(management), management != "") |>
+    dplyr::pull(management) |>
+    unique()
+
+  fy      <- panel_rows$fiscal_year[1]
+  adp_val <- sum(panel_rows$sum_criminality_levels, na.rm = TRUE)
+  cap_val <- sum(panel_rows$inspections_guaranteed_minimum, na.rm = TRUE)
+
+  adp_ref <- paste0('<ref name="ice-detention-', tolower(fy), '">',
+                    citation_for_fy(fy), "</ref>")
+  opened_ref_name <- paste0("ice-detention-", tolower(first_fy))
+  opened <- format_fy(first_fy)
+  if (tolower(first_fy) == tolower(fy)) {
+    opened <- paste0(opened, '<ref name="', opened_ref_name, '"/>')
+  } else {
+    opened <- paste0(opened, '<ref name="', opened_ref_name, '">',
+                     citation_for_fy(first_fy), "</ref>")
+  }
+
+  # Addresses in anchor order (Main first)
+  addresses <- rows |>
+    dplyr::slice(match(ids, canonical_id)) |>
+    dplyr::pull(facility_address)
+
+  fields <- purrr::compact(list(
+    ib_field("name",                main$canonical_name),
+    ib_field("location",            format_location(main$facility_city, main$facility_state)),
+    ib_field("coordinates",         if (nrow(geo) > 0) format_coord(geo$lat[1], geo$lon[1])),
+    ib_field("pushpin_map",         dplyr::coalesce(state_pushpin_map[main$facility_state], "USA")),
+    ib_field("pushpin_map_caption", paste("Location in",
+                                          dplyr::coalesce(state_full_names[main$facility_state],
+                                                          main$facility_state))),
+    ib_field("status",              if (is_open) "Operational" else "Closed"),
+    ib_field("classification",      panel_rows$facility_type_wiki[1]),
+    ib_field("capacity",            formatC(cap_val, format = "d", big.mark = ",")),
+    ib_field("population",          paste0(formatC(round(adp_val), format = "d", big.mark = ","), adp_ref)),
+    ib_field("population_as_of",    if (fy %in% c("FY25", "FY26")) paste0(format_fy(fy), " (YTD)") else format_fy(fy)),
+    ib_field("opened",              opened),
+    if (!is_open) ib_field("closed", format_fy(max(pres$last_seen))) else NULL,
+    if (length(former) > 0) ib_field("former_name", paste(former, collapse = "<br>")) else NULL,
+    if (length(managed_by) > 0) ib_field("managed_by", managed_by[1]) else NULL,
+    ib_field("street-address",      paste(addresses, collapse = "<br>")),
+    ib_field("city",                main$facility_city),
+    ib_field("state",               main$facility_state),
+    ib_field("zip",                 main$facility_zip),
+    ib_field("country",             "USA")
+  ))
+
+  paste(c("{{Infobox prison", fields, "}}"), collapse = "\n")
+}
+
+folkston_combined_bar_chart <- function(ids = c(225, 138),
+                                        title = "Average daily population at the Folkston ICE Processing Center complex") {
+  # Summed ADP bar chart for the Folkston Main (225) + Annex (138) complex.
+  # Both facilities appear in the same ICE file in every year (July snapshot
+  # for FY26), so a per-year sum is source-consistent. Unreported years
+  # (FY19: all-blank cells, now NA) and absent years drop out via the
+  # !is.na(adp) & adp > 0 filter, matching the single-facility chart.
+  panel_fac <- facilities_panel |>
+    dplyr::filter(canonical_id %in% ids, !is.na(adp), adp > 0) |>
+    dplyr::summarise(adp = sum(adp), .by = fiscal_year) |>
+    dplyr::mutate(year_rank = match(fiscal_year, year_order)) |>
+    dplyr::arrange(year_rank) |>
+    dplyr::select(fiscal_year, adp)
+  if (nrow(panel_fac) == 0) return("")
+
+  data_max <- ceiling(max(panel_fac$adp) * 1.05)
+
+  fy_present <- panel_fac$fiscal_year
+  ice_fys  <- intersect(fy_present, ice_source_info$year_name)
+  dmcp_fys <- setdiff(fy_present, ice_source_info$year_name)
+
+  refs <- character(0)
+  if (length(ice_fys) > 0) {
+    ref_name <- paste0("ice-detention-",
+                       tolower(ice_fys[1]), "-", tolower(ice_fys[length(ice_fys)]))
+    refs <- c(refs, paste0('<ref name="', ref_name, '">', ice_citation(ice_fys), "</ref>"))
+  }
+  if (length(dmcp_fys) > 0) {
+    refs <- c(refs, paste0('<ref name="ice-dmcp-faclist17">',
+                           dmcp_source_info$citation[dmcp_source_info$source_id == "faclist17"],
+                           "</ref>"))
+  }
+  ref_str <- paste(refs, collapse = "")
+
+  lines <- purrr::imap_chr(seq_len(nrow(panel_fac)), function(i, idx) {
+    fy <- panel_fac$fiscal_year[i]
+    val <- formatC(round(panel_fac$adp[i]), format = "d", big.mark = ",")
+    sprintf("| label%-5s = %s | data%-5s = %s", idx, format_fy(fy), idx, val)
+  })
+
+  paste(c(
+    "{{Bar chart",
+    sprintf("| title      = %s%s", title, ref_str),
+    "| bar_width  = 35",
+    sprintf("| data_max   = %s",
+            formatC(data_max, format = "d", big.mark = ",")),
+    "| label_type = Fiscal year",
+    "| data_type  = ADP",
+    lines,
+    "}}"
+  ), collapse = "\n")
+}
+
 render_facility_blocks <- function(df) {
   blocks <- purrr::pmap(
     df |> select(canonical_id, facility_name, facility_city, facility_state,
@@ -166,4 +299,24 @@ render_facility_blocks(
 #| echo: false
 #| results: asis
 render_facility_blocks(redlinks)
+```
+
+## Combined complex: Folkston ICE Processing Center
+
+The Folkston, GA complex on Hwy 252 comprises the Main facility (canonical 225, 3026 Hwy 252 East, in the panel since FY17) and the Annex (canonical 138, 3424 Hwy 252 East, since FY19). This infobox reports the two combined: population and capacity are summed across both panel rows, the opened year is the complex's first (FY17), and both street addresses are listed. **D. Ray James Correctional Institution** (canonical 139, 3262 Highway 252) is a separate facility on the same property — it has its own article and infobox and is excluded here.
+
+```{r}
+#| label: folkston-combined
+#| echo: false
+#| results: asis
+wikitext_block("ib_folkston_combined", "Copy Infobox", folkston_combined_infobox())
+```
+
+The bar chart below sums both facilities' ADP per fiscal year. FY19 is omitted: ICE's FY19 spreadsheet left the complex's population cells blank (the panel carries that year as NA, not zero). Both facilities appear in the same ICE file in every reported year, so each bar has a single source.
+
+```{r}
+#| label: folkston-combined-bar
+#| echo: false
+#| results: asis
+wikitext_block("bar_folkston_combined", "Copy Bar Chart", folkston_combined_bar_chart())
 ```

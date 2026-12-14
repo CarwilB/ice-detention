@@ -64,7 +64,7 @@
 |Jail
 |USMS IGA
 |County (Sheriff)
-|6
+|6<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -196,7 +196,7 @@
 |Jail
 |USMS IGA
 |
-|46
+|46<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -416,7 +416,7 @@
 |Jail
 |USMS IGA
 |
-|2
+|2<ref name="ice-detention-fy26a"/>
 |
 |Female/Male
 |-
@@ -438,7 +438,7 @@
 |Jail
 |USMS IGA
 |
-|5
+|5<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -515,7 +515,7 @@
 |Jail
 |USMS IGA
 |County (Sheriff)
-|4
+|4<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -526,7 +526,7 @@
 |Jail
 |USMS IGA
 |
-|26
+|26<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -581,9 +581,20 @@
 |Jail
 |USMS IGA
 |County (Sheriff)
-|62
+|62<ref name="ice-detention-fy26a"/>
 |
 |Female/Male
+|-
+|D. Ray James Correctional Institution
+|Active (FY25 – FY26)
+|[[Folkston, GA]]
+|[[Georgia (U.S. state)|GA]]
+|Dedicated migrant detention center
+|DIGSA
+|[[GEO Group]]
+|1252
+|1308
+|Male
 |-
 |Dakota County Jail
 |Active (FY25 – FY26)
@@ -603,7 +614,7 @@
 |Jail
 |USMS IGA
 |[[CoreCivic]]
-|1
+|1<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -625,7 +636,7 @@
 |Jail
 |IGSA
 |
-|13
+|13<ref name="ice-detention-fy26a"/>
 |
 |Female/Male
 |-
@@ -735,7 +746,7 @@
 |Jail
 |USMS IGA
 |
-|1
+|1<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -779,7 +790,7 @@
 |Jail
 |IGSA
 |
-|2
+|2<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -845,7 +856,7 @@
 |Jail
 |USMS IGA
 |Erie County Sheriff's Office
-|17
+|17<ref name="ice-detention-fy26b"/>
 |
 |Male
 |-
@@ -911,7 +922,7 @@
 |Jail
 |IGSA
 |
-|2
+|2<ref name="ice-detention-fy26a"/>
 |
 |Female/Male
 |-
@@ -955,7 +966,7 @@
 |State migrant detention center
 |STATE
 |
-|1350
+|1350<ref name="ice-detention-fy26b"/>
 |
 |Male
 |-
@@ -970,7 +981,18 @@
 |
 |Female/Male
 |-
-|Folkston Annex IPC
+|Folkston ICE Processing Center
+|Active (FY17 – FY26)
+|[[Folkston, GA]]
+|[[Georgia (U.S. state)|GA]]
+|Dedicated migrant detention center
+|DIGSA
+|[[GEO Group]]
+|665
+|544
+|Male
+|-
+|Folkston ICE Processing Center Annex
 |Active (FY19 – FY26)
 |[[Folkston, GA]]
 |[[Georgia (U.S. state)|GA]]
@@ -979,28 +1001,6 @@
 |[[GEO Group]]
 |281
 |338
-|Male
-|-
-|Folkston ICE Processing Center
-|Active (FY25 – FY26)
-|[[Folkston, GA]]
-|[[Georgia (U.S. state)|GA]]
-|Dedicated migrant detention center
-|DIGSA
-|[[GEO Group]]
-|1252
-|1308
-|Male
-|-
-|Folkston Main IPC
-|Active (FY19 – FY26)
-|[[Folkston, GA]]
-|[[Georgia (U.S. state)|GA]]
-|Dedicated migrant detention center
-|DIGSA
-|[[GEO Group]]
-|665
-|544
 |Male
 |-
 |[[Franklin County Jail (Chambersburg, Pennsylvania)|Franklin County Jail]]
@@ -1164,7 +1164,7 @@
 |Jail
 |IGSA
 |
-|4
+|4<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -1274,7 +1274,7 @@
 |Military detention center
 |DOD
 |
-|17
+|17<ref name="ice-detention-fy26b"/>
 |
 |Male
 |-
@@ -1296,7 +1296,7 @@
 |Private migrant detention center
 |CDF
 |
-|3
+|3<ref name="ice-detention-fy26a"/>
 |
 |Female/Male
 |-
@@ -1307,7 +1307,7 @@
 |Jail
 |USMS IGA
 |[[GEO Group]]
-|3
+|3<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -1406,7 +1406,7 @@
 |Jail
 |IGSA
 |
-|1
+|1<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -1439,7 +1439,7 @@
 |Jail
 |USMS IGA
 |
-|1
+|1<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -1461,7 +1461,7 @@
 |Federal prison
 |BOP
 |
-|60
+|60<ref name="ice-detention-fy26b"/>
 |
 |Male
 |-
@@ -1593,7 +1593,7 @@
 |Jail
 |USMS IGA
 |County (Sheriff)
-|55
+|55<ref name="ice-detention-fy26a"/>
 |
 |Female/Male
 |-
@@ -1659,7 +1659,7 @@
 |ICE short-term migrant detention center
 |STAGING
 |
-|20
+|20<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -1681,7 +1681,7 @@
 |Other
 |MOC
 |
-|6
+|6<ref name="ice-detention-fy26b"/>
 |
 |Male
 |-
@@ -1835,7 +1835,7 @@
 |Jail
 |USMS IGA
 |New York State Commission of Correction
-|11
+|11<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -1846,7 +1846,7 @@
 |Jail
 |IGSA
 |
-|3
+|3<ref name="ice-detention-fy26b"/>
 |
 |
 |-
@@ -1879,7 +1879,7 @@
 |Jail
 |IGSA
 |County (Corrections)
-|29
+|29<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -2103,7 +2103,7 @@
 |
 |Female/Male
 |-
-|Prairieland Detention Center
+|[[Prairieland Detention Center]]
 |Active (FY17 – FY26)
 |[[Alvarado, TX]]
 |[[Texas|TX]]
@@ -2187,7 +2187,7 @@
 |Jail
 |USMS IGA
 |City
-|1
+|1<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -2242,7 +2242,7 @@
 |ICE short-term migrant detention center
 |STAGING
 |
-|10
+|10<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -2275,7 +2275,7 @@
 |Jail
 |IGSA
 |
-|1
+|1<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -2363,7 +2363,7 @@
 |Jail
 |IGSA
 |County (Corrections)
-|38
+|38<ref name="ice-detention-fy26b"/>
 |
 |Male
 |-
@@ -2396,7 +2396,7 @@
 |Jail
 |IGSA
 |
-|1
+|1<ref name="ice-detention-fy26a"/>
 |
 |Female/Male
 |-
@@ -2407,7 +2407,7 @@
 |Jail
 |IGSA
 |
-|3
+|3<ref name="ice-detention-fy26b"/>
 |
 |
 |-
@@ -2495,7 +2495,7 @@
 |Jail
 |USMS IGA
 |County
-|1
+|1<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -2550,7 +2550,7 @@
 |Jail
 |USMS IGA
 |
-|8
+|8<ref name="ice-detention-fy26b"/>
 |
 |Male
 |-
@@ -2682,7 +2682,7 @@
 |Jail
 |IGSA
 |
-|13
+|13<ref name="ice-detention-fy26b"/>
 |
 |Female/Male
 |-
@@ -2741,4 +2741,4 @@
 |
 |Female/Male
 |}
-Data from ICE Detention Management spreadsheets (except where cited otherwise), with all current data from Fiscal year 2026, or 2025 if not operating in 2026, and status sourced from presence or absence in prior years' data.<ref name="ice-detention-fy19-fy26">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE Detention Statistics FY 2019 | date = 2019-09-30 | url = https://www.ice.gov/doclib/detention/FY19-detentionstats.xlsx}} Additional fiscal year data: [https://www.ice.gov/doclib/detention/FY20-detentionstats.xlsx FY20], [https://www.ice.gov/doclib/detention/FY21-detentionstats.xlsx FY21], [https://www.ice.gov/doclib/detention/FY22-detentionStats.xlsx FY22], [https://www.ice.gov/doclib/detention/FY23_detentionStats.xlsx FY23], [https://www.ice.gov/doclib/detention/FY24_detentionStats.xlsx FY24], [https://www.ice.gov/doclib/detention/FY25_detentionStats09242025.xlsx FY25], [https://www.ice.gov/doclib/detention/FY26_detentionStats02022026.xlsx FY26].</ref><ref name="ice-dmcp-faclist17">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE DMCP Facility List — ERO Custody Management Division, FY2017 | date = 2017-07-10 | url = https://www.prisonlegalnews.org/media/publications/ICE_DMCP_Facility_List_ERO_Custody_Management_Division_2017.pdf}}</ref>
+Data from ICE Detention Management spreadsheets (except where cited otherwise), with all current data from Fiscal year 2026, or 2025 if not operating in 2026, and status sourced from presence or absence in prior years' data. For facilities no longer listed in the July 2026 snapshot, the most recent data is from the February 12, 2026 file<ref name="ice-detention-fy26b">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE Detention Statistics FY 2026 | date = 2026-02-12 | url = https://www.ice.gov/doclib/detention/FY26_detentionStats02122026.xlsx | archive-url = https://archive.org/details/fy-26-detention-stats-02122026 | archive-date = 2026-12-14}}</ref>, or the February 2, 2026 file for facilities no longer listed there either<ref name="ice-detention-fy26a">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE Detention Statistics FY 2026 | date = 2026-02-02 | url = https://www.ice.gov/doclib/detention/FY26_detentionStats02022026.xlsx | archive-url = https://web.archive.org/web/20260212023923/https://www.ice.gov/doclib/detention/FY26_detentionStats02022026.xlsx | archive-date = 2026-02-12}}</ref>.<ref name="ice-detention-fy19-fy26">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE Detention Statistics FY 2019 | date = 2019-09-30 | url = https://www.ice.gov/doclib/detention/FY19-detentionstats.xlsx}} Additional fiscal year data: [https://www.ice.gov/doclib/detention/FY20-detentionstats.xlsx FY20], [https://www.ice.gov/doclib/detention/FY21-detentionstats.xlsx FY21], [https://www.ice.gov/doclib/detention/FY22-detentionStats.xlsx FY22], [https://www.ice.gov/doclib/detention/FY23_detentionStats.xlsx FY23], [https://www.ice.gov/doclib/detention/FY24_detentionStats.xlsx FY24], [https://www.ice.gov/doclib/detention/FY25_detentionStats09242025.xlsx FY25], [https://www.ice.gov/doclib/detention/FY26_detentionStats07202026.xlsx FY26].</ref><ref name="ice-dmcp-faclist17">{{Cite web | publisher = U.S. Department of Homeland Security | last = U.S. Immigration and Customs Enforcement | title = ICE DMCP Facility List — ERO Custody Management Division, FY2017 | date = 2017-07-10 | url = https://www.prisonlegalnews.org/media/publications/ICE_DMCP_Facility_List_ERO_Custody_Management_Division_2017.pdf}}</ref>

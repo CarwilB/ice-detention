@@ -134,17 +134,6 @@
 |40
 |Female/Male
 |-
-|Annex - Folkston IPC
-|Active (FY19 – FY20)
-|[[Folkston, GA]]
-|[[Georgia (U.S. state)|GA]]
-|Dedicated migrant detention center
-|DIGSA
-|
-|194
-|338
-|Male
-|-
 |[[Atlanta City Detention Center|Atlanta City Detention Center]]
 |Closed (Active FY10 – FY17)
 |[[Atlanta, GA]]
@@ -959,15 +948,26 @@
 |374
 |Male
 |-
-|Folkston ICE Processing Center (D. Ray James)
-|Closed (Active FY17)
+|Folkston ICE Processing Center
+|Active (FY17 – FY20)
 |[[Folkston, GA]]
 |[[Georgia (U.S. state)|GA]]
 |Dedicated migrant detention center
 |DIGSA
 |[[GEO Group]]
-|206
-|780
+|456
+|544
+|Male
+|-
+|Folkston ICE Processing Center Annex
+|Active (FY19 – FY20)
+|[[Folkston, GA]]
+|[[Georgia (U.S. state)|GA]]
+|Dedicated migrant detention center
+|DIGSA
+|[[GEO Group]]
+|194
+|338
 |Male
 |-
 |Forsyth County Jail
@@ -1585,17 +1585,6 @@
 |2
 |
 |Female/Male
-|-
-|Main - Folkston IPC (D Ray James)
-|Active (FY19 – FY20)
-|[[Folkston, GA]]
-|[[Georgia (U.S. state)|GA]]
-|Dedicated migrant detention center
-|DIGSA
-|
-|456
-|544
-|Male
 |-
 |Marion County Jail
 |Active (FY20)

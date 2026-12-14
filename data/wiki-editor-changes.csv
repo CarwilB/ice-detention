@@ -6,6 +6,8 @@ added_row,Denver Contract Detention Facility (aka Aurora ICE Processing Center),
 added_row,"McCook Detention Center (""Cornhusker Clink"")",row,NA,"[[Cornhusker Clink|McCook Detention Center]] (""[[Cornhusker Clink]]"")"
 added_row,"Miami Correctional Facility (""Speedway Slammer"")",row,NA,"[[Miami Correctional Facility]] (""[[Speedway Slammer]]"")"
 article_row_not_in_data,Cimmarron Correctional Facility,row,NA,Cimmarron Correctional Facility
+article_row_not_in_data,Folkston Annex IPC,row,NA,Folkston Annex IPC
+article_row_not_in_data,Folkston Main IPC,row,NA,Folkston Main IPC
 cell_change,Adelanto ICE processing center,type,Private Migrant Detention Center,Private migrant detention center
 cell_change,Alexandria Staging Facility,city,"[[Alexandria, LA]]","[[Alexandria International Airport (Louisiana)|Alexandria International Airport]], [[Alexandria, LA]]"
 cell_change,Alexandria Staging Facility,type,ICE Short-Term Migrant Detention Center,ICE short-term migrant detention center
