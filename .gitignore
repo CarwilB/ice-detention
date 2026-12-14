@@ -20,6 +20,9 @@ renv/python/
 .DS_Store
 Thumbs.db
 
+# Excel lock files
+~$*
+
 # Data files (large; track selectively if desired)
 # data/*.xlsx
 # data/*.xls
